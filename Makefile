@@ -1,0 +1,45 @@
+# F1 Paywall Study: data pipeline (see SPEC.md)
+PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
+
+# make pageviews DATES=2025-05-04,2026-05-03   specific days
+# make pageviews START=2025-05-01 END=2025-05-07   a range (default: config range)
+# FORCE=1 re-downloads days already marked ok
+PV_ARGS = $(if $(DATES),--dates $(DATES)) $(if $(START),--start $(START)) $(if $(END),--end $(END)) $(if $(FORCE),--force)
+# REFRESH=1 ignores cached API responses (use at the data freeze)
+API_ARGS = $(if $(REFRESH),--refresh)
+
+.PHONY: help setup articles races controls pageviews panel qa all
+
+help:  ## List the targets
+	@grep -E '^[a-z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-10s %s\n", $$1, $$2}'
+
+setup:  ## Create .venv and install requirements.txt
+	python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else "Python >= 3.11 required")'
+	python3 -m venv .venv
+	.venv/bin/python -m pip install -q -r requirements.txt
+
+articles:  ## Build data/reference/articles.csv
+	$(PYTHON) src/build_articles.py $(API_ARGS)
+
+races:  ## Build data/reference/races.csv
+	$(PYTHON) src/build_races.py $(API_ARGS)
+
+controls:  ## Build data/reference/race_controls.csv
+	$(PYTHON) src/build_race_controls.py $(API_ARGS)
+
+pageviews:  ## Download and filter pageviews (full run: ~27 GB; DATES=... for specific days)
+	$(PYTHON) src/pull_pageviews.py $(PV_ARGS)
+
+panel:  ## Build the daily and race-weekend panels
+	$(PYTHON) src/build_panel.py
+
+qa:  ## Write reports/qa/qa_report.md and plots
+	$(PYTHON) src/qa.py
+
+all:  ## Rebuild everything: articles, races, controls, pageviews, panel, qa
+	$(MAKE) articles
+	$(MAKE) races
+	$(MAKE) controls
+	$(MAKE) pageviews
+	$(MAKE) panel
+	$(MAKE) qa

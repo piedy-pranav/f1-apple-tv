@@ -1,0 +1,6 @@
+data/raw/
+data/cache/
+.venv/
+__pycache__/
+*.tsv
+.DS_Store

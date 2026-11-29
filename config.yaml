@@ -1,0 +1,31 @@
+user_agent: "UCLA-MSBA-431-F1-study/1.0 (contact: pranavpiedy@ucla.edu)"   # Wikimedia requires a descriptive UA
+seasons: [2023, 2024, 2025, 2026]
+pageviews:
+  base_url: "https://analytics.wikimedia.org/published/datasets/country_project_page/"
+  start_date: "2023-02-06"
+  end_date: "2026-12-07"          # freeze; set to the last published day
+  project: "en.wikipedia"
+  workers: 4
+  max_retries: 5
+  keep_raw: false
+  title_regex: "(Grand_Prix|Formula_One|Formula_1|\\bF1\\b|Motorsport|Racing|Circuit|Autodrom|Raceway|Speedway|Drive_to_Survive|Grand_Prix_Drivers)"
+countries:
+  treated: ["US"]
+  core_donors: ["GB", "CA", "AU", "IN", "IE", "NZ"]
+  auto_donor_min_coverage: 0.8    # §7.4
+panel:
+  weekend_window_days: [-2, 1]    # race_date-2 (Fri) .. race_date+1 (Mon), UTC dates
+  baseline_window_days: [-14, -8] # a quiet week before the race, used for robustness
+  views_scale: 1000000            # normalized views per 1M en.wikipedia views
+article_groups:                    # entity_type -> analysis group (the team may edit this)
+  f1_main: casual
+  casual_manual: casual
+  season: casual
+  race_generic: casual
+  race_year: race_specific
+  driver: driver
+  team: team
+  circuit: race_specific
+  core_manual: core
+  other_motorsport: control_motorsport
+  other_sport: control_sport
