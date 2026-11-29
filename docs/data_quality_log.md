@@ -68,3 +68,11 @@ Where these conflict with SPEC.md or with the seeded list above, this section is
 - **Decision (replaces SPEC §6.1/§7.3 and item 6):** join pageviews to articles on **`page_id` only**.
   In the data pulled on 2026-11-29 every row that matched only by `item_id` was one of these wrong rows.
   QA lists any such rows so new cases can be reviewed.
+- **O. Stray sub-450 US rows in the blackout window (refines item A).** 53 rows with 90–103 views on 48
+  days between 2023-02-06 and 2023-09-19 (at most 2 per day, all projects; none in the article set).
+  **Decision:** QA warns on them and fails only if a US day in the window exceeds
+  `config.data_quality.us_window_max_rows` (70,000) rows.
+- **P. 2023-02-06**, the dataset's first day, has about 72% of the typical row count. Not added to
+  `config.data_quality` (it is outside every race window), so QA lists it as a warning.
+- **Q. Baseline windows are often not quiet.** For 78 of 93 races, another race weekend falls inside days
+  −14 to −8. Treat the `baseline` window with care or change `config.panel.baseline_window_days`.

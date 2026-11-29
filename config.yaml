@@ -15,6 +15,9 @@ articles:
 data_quality:                      # see docs/data_quality_log.md
   low_coverage_threshold: 450      # release threshold of the older-method rows (normal files: >=90)
   us_low_coverage_window: ["2023-02-06", "2023-09-19"]   # US rows only
+  # QA fails if a US day in that window has more rows than this (a backfill at the normal threshold).
+  # Older-method days have about 36-45k US rows; normal days over 100k.
+  us_window_max_rows: 70000
   low_coverage_days: ["2023-06-19", "2023-10-25", "2023-11-13", "2023-11-17",
                       "2023-11-19", "2023-11-23", "2023-11-27"]          # all countries
   partial_days: ["2026-03-03"]     # unusually small file at the normal threshold
