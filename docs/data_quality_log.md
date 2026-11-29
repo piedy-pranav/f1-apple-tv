@@ -59,3 +59,12 @@ Where these conflict with SPEC.md or with the seeded list above, this section is
   matched on `item_id`, then `page_id` (`common.match_articles`).
 - **M. Extra columns.** `pageviews/*.parquet` has `low_coverage`; `country_totals_daily.parquet` has
   `min_views` and `low_coverage`.
+
+### Found after the full pull
+- **N. Wrong `item_id` values, 2026-07-17 → 09-30 (post-treatment period).** Unrelated pages carry the
+  QIDs of F1 articles: 344 rows, 9 pages, about 176,000 views, mostly `Hal_Jordan` tagged as Lance
+  Stroll. Joining on `item_id` first raised US F1 views in that window by 7.3% and US driver views by 11%.
+  Some genuine pages (e.g. Premier League, Silverstone) carry unexpected QIDs in the same months.
+- **Decision (replaces SPEC §6.1/§7.3 and item 6):** join pageviews to articles on **`page_id` only**.
+  In the data pulled on 2026-11-29 every row that matched only by `item_id` was one of these wrong rows.
+  QA lists any such rows so new cases can be reviewed.

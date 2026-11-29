@@ -112,8 +112,9 @@ def filter_day(lines, day: date, cfg: dict, qids: set, page_ids: set) -> tuple[l
         except ValueError as exc:
             raise FormatError(f"{day}: unexpected row ({exc}): {line[:200]!r}") from exc
         title, item_id = unquote_field(title), unquote_field(item_id)
-        in_set = (item_id in qids) or (page_id in page_ids)
-        if in_set or title_matches(title):
+        in_set = page_id in page_ids  # the panel's join rule (common.match_articles)
+        # item_id only widens what is kept, so the join rule can change without re-downloading.
+        if in_set or item_id in qids or title_matches(title):
             kept.append((day, code, country, page_id, title, item_id, views, in_set, flags[code]))
 
     total_rows = [(day, code, t[0], t[1], t[2], t[3], t[4], t[5], flags[code])

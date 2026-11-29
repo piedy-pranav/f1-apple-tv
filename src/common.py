@@ -133,16 +133,13 @@ def load_articles(directory: Path = REFERENCE):
 
 
 def match_articles(rows, articles):
-    """Index into `articles` for each pageview row (NA if none): by item_id, else by page_id.
+    """Index into `articles` for each pageview row (NA if none), matched on page_id only.
 
-    The page_id fallback matters: the files leave item_id blank for some pages that have a QID today.
+    This replaces SPEC's "item_id, else page_id" (team decision, data quality log item N):
+    the source files tag some unrelated pages with F1 article QIDs, and leave others blank.
     """
-    import pandas as pd
-
-    with_qid = articles[articles["item_id"] != ""]
-    by_qid = dict(zip(with_qid["item_id"], with_qid.index))
     by_page = dict(zip(articles["page_id"].astype(int), articles.index))
-    return rows["item_id"].map(by_qid).fillna(rows["page_id"].map(by_page)).astype("Int64")
+    return rows["page_id"].map(by_page).astype("Int64")
 
 
 # ---------------------------------------------------------------- manual files (SPEC §8)

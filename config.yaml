@@ -26,6 +26,7 @@ panel:
   weekend_window_days: [-2, 1]    # race_date-2 (Fri) .. race_date+1 (Mon), UTC dates
   baseline_window_days: [-14, -8] # a quiet week before the race, used for robustness
   views_scale: 1000000            # normalized views per 1M en.wikipedia views
+  pre_period: ["2023-09-20", "2025-12-31"]   # race dates used for donor eligibility (§7.4)
 article_groups:                    # entity_type -> analysis group (the team may edit this)
   f1_main: casual
   casual_manual: casual
