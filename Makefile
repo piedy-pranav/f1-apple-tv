@@ -39,7 +39,8 @@ panel:  ## Build the daily and race-weekend panels
 qa:  ## Write reports/qa/qa_report.md and plots
 	$(PYTHON) src/qa.py
 
-all:  ## Rebuild everything: articles, races, controls, pageviews, panel, qa
+all:  ## Rebuild everything: (setup if needed,) articles, races, controls, pageviews, panel, qa
+	test -x .venv/bin/python || $(MAKE) setup
 	$(MAKE) articles
 	$(MAKE) races
 	$(MAKE) controls
