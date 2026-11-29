@@ -38,7 +38,10 @@ Where these conflict with SPEC.md or with the seeded list above, this section is
 - **G. Missing page:** Jolpica's 2026 R7 URL `2026_Barcelona-Catalunya` does not exist.
 - **H. "Bahrain Grand Prix in Malaysia" does resolve** (unlike SPEC §5.1), to the 2026 race page; it is kept
   as `race_year`.
-- Humans can add any of these to `articles_manual.csv`. Do it **before** a full pageview run: a title added
+- **Overrides added 2026-11-29** (approved) for F and G: the seven drivers and
+  `2026_Barcelona-Catalunya_Grand_Prix` (manual rows, so no season/round). They stay listed in the
+  unresolved report because Jolpica itself is unchanged.
+- Humans can add others to `articles_manual.csv`. Do it **before** a full pageview run: a title added
   later is only in the stored rows if it matched `title_regex`.
 
 ### Calendar

@@ -195,14 +195,16 @@ def main() -> None:
                 "all_entity_types": ";".join(sorted(set(group["entity_type"]))),
                 "refs": " | ".join(sorted(set(group["ref"]))),
             })
-        scoped = entity_type in ("race_year", "season")
+        # Manual rows carry no season/round; take them from a Jolpica candidate of the same type.
+        dated = group[(group["entity_type"] == entity_type) & group["season"].notna()]
+        scoped = entity_type in ("race_year", "season") and not dated.empty
         seasons = sorted({int(s) for s in group["season"].dropna()})
         rows.append({
             "item_id": first["item_id"], "page_id": first["page_id"], "title": first["title"],
             "input_title": first["input_title"], "entity_type": entity_type,
             "article_group": groups[entity_type],
-            "season": int(first["season"]) if scoped and pd.notna(first["season"]) else None,
-            "round": int(first["round"]) if entity_type == "race_year" else None,
+            "season": int(dated.iloc[0]["season"]) if scoped else None,
+            "round": int(dated.iloc[0]["round"]) if scoped and entity_type == "race_year" else None,
             "source": first["source"], "is_us_specific": bool(group["is_us_specific"].any()),
             "seasons_present": ";".join(map(str, seasons)),
         })
