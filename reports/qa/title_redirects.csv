@@ -1,0 +1,21 @@
+input_title,resolved_title,section,entity_type,ref
+2024_Emilia_Romagna_Grand_Prix,2024_Emilia-Romagna_Grand_Prix,,race_year,2024 R7 Emilia Romagna Grand Prix
+2025_Emilia_Romagna_Grand_Prix,2025_Emilia-Romagna_Grand_Prix,,race_year,2025 R7 Emilia Romagna Grand Prix
+2026_Bahrain_Grand_Prix,2026_Bahrain_Grand_Prix_in_Malaysia,,race_year,2026 R16 Bahrain Grand Prix in Malaysia
+2026_Brazilian_Grand_Prix,2026_São_Paulo_Grand_Prix,,race_year,2026 R20 Brazilian Grand Prix
+Alexander_Albon,Alex_Albon,,driver,Alexander Albon (albon)
+Andrea_Kimi_Antonelli,Kimi_Antonelli,,driver,Andrea Kimi Antonelli (antonelli)
+Bahrain_Grand_Prix_in_Malaysia,2026_Bahrain_Grand_Prix_in_Malaysia,,race_generic,2026 R16 Bahrain Grand Prix in Malaysia
+Barcelona_Grand_Prix,Barcelona-Catalunya_Grand_Prix,,race_generic,2026 R7 Barcelona Grand Prix
+Emilia_Romagna_Grand_Prix,Emilia-Romagna_Grand_Prix,,race_generic,2024 R7 Emilia Romagna Grand Prix
+Emilia_Romagna_Grand_Prix,Emilia-Romagna_Grand_Prix,,race_generic,2025 R7 Emilia Romagna Grand Prix
+Gabriele_Mini,Gabriele_Minì,,driver,Gabriele Mini (gabriele_mini)
+Mexico_City_Grand_Prix,Mexican_Grand_Prix,,race_generic,2023 R19 Mexico City Grand Prix
+Mexico_City_Grand_Prix,Mexican_Grand_Prix,,race_generic,2024 R20 Mexico City Grand Prix
+Mexico_City_Grand_Prix,Mexican_Grand_Prix,,race_generic,2025 R20 Mexico City Grand Prix
+Mexico_City_Grand_Prix,Mexican_Grand_Prix,,race_generic,2026 R19 Mexico City Grand Prix
+MotoGP,Grand_Prix_motorcycle_racing,MotoGP class,other_motorsport,articles_manual.csv
+Suzuka_International_Racing_Course,Suzuka_Circuit,,circuit,suzuka
+São_Paulo_Grand_Prix,Brazilian_Grand_Prix,,race_generic,2023 R20 São Paulo Grand Prix
+São_Paulo_Grand_Prix,Brazilian_Grand_Prix,,race_generic,2024 R21 São Paulo Grand Prix
+São_Paulo_Grand_Prix,Brazilian_Grand_Prix,,race_generic,2025 R21 São Paulo Grand Prix

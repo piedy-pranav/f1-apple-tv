@@ -9,6 +9,15 @@ pageviews:
   max_retries: 5
   keep_raw: false
   title_regex: "(Grand_Prix|Formula_One|Formula_1|\\bF1\\b|Motorsport|Racing|Circuit|Autodrom|Raceway|Speedway|Drive_to_Survive|Grand_Prix_Drivers)"
+articles:
+  # A title that redirects to a *section* of another page is logged as unresolved, except:
+  allowed_section_redirects: ["MotoGP"]
+data_quality:                      # see docs/data_quality_log.md
+  low_coverage_threshold: 450      # release threshold of the older-method rows (normal files: >=90)
+  us_low_coverage_window: ["2023-02-06", "2023-09-19"]   # US rows only
+  low_coverage_days: ["2023-06-19", "2023-10-25", "2023-11-13", "2023-11-17",
+                      "2023-11-19", "2023-11-23", "2023-11-27"]          # all countries
+  partial_days: ["2026-03-03"]     # unusually small file at the normal threshold
 countries:
   treated: ["US"]
   core_donors: ["GB", "CA", "AU", "IN", "IE", "NZ"]

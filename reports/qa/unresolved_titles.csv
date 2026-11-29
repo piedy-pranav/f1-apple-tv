@@ -1,0 +1,11 @@
+input_title,entity_type,source,season,round,reason,detail,ref
+,driver,jolpica,2025,,no_url_in_jolpica,,Felipe Drugovich (felipe_drugovich)
+,driver,jolpica,2025,,no_url_in_jolpica,,Alexander Dunne (alexander_dunne)
+,driver,jolpica,2025,,no_url_in_jolpica,,Antonio Fuoco (antonio_fuoco)
+,driver,jolpica,2025,,no_url_in_jolpica,,Arthur Leclerc (arthur_leclerc)
+,driver,jolpica,2025,,no_url_in_jolpica,,Victor Martins (victor_martins)
+,driver,jolpica,2025,,no_url_in_jolpica,,Patricio O'Ward (patricio_o_ward)
+,driver,jolpica,2025,,no_url_in_jolpica,,Cian Shields (cian_shields)
+2026_Abu_Dhabi_Grand_Prix,race_year,jolpica,2026,23,redirect_to_section,2026_Formula_One_World_Championship#Calendar,2026 R23 Abu Dhabi Grand Prix
+2026_Barcelona-Catalunya,race_year,jolpica,2026,7,page_missing,,2026 R7 Barcelona Grand Prix
+F1_TV,core_manual,manual,,,redirect_to_section,List_of_Formula_One_broadcasters#F1 TV,articles_manual.csv

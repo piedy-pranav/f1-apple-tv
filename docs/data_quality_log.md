@@ -10,3 +10,40 @@
 6. **Titles:** `page_title` can be a redirect (e.g. Formula One appears as "F1"). Always join on `item_id`/`page_id`.
 7. **Race time conflicts** between Jolpica and OpenF1; OpenF1 is preferred (§7.1).
 8. **Calendar:** in 2026, Bahrain and Saudi Arabia were cancelled (April), and round 16 is "Bahrain Grand Prix in Malaysia" at Sepang.
+
+## Differences from the spec (found 2026-11-29) and team decisions
+
+Where these conflict with SPEC.md or with the seeded list above, this section is current.
+
+### Pageview dataset
+- **A. US rows exist inside the "blackout" (corrects item 1).** 2023-02-06 → 2023-09-19 files contain US
+  rows, but only with views ≥ 450 (normal release threshold: ≥ 90, which US rows follow from 2023-09-20).
+- **B. The seven "missing" days have files (corrects item 2).** They are 6–7 MB; rows checked on 2023-06-19
+  have a minimum of 450. The dataset README describes them as partial replacements built with the older
+  (pre-2023) method.
+- **Decision (A, B):** keep these rows, flag them `low_coverage`, set `has_gap=true` in the panels, keep the
+  US pre-period starting 2023-09-20. QA fails only if a US row before 2023-09-20 is below 450.
+  Parameters: `config.data_quality`.
+- **C. New: 2026-03-03** is unusually small (11 MB; about 40% fewer US en.wikipedia rows than the day before)
+  at the normal threshold. Treated as a gap (`config.data_quality.partial_days`).
+- **D. `page_title` can be any redirect, not only a nickname.** In 2023 files, page_id 10854 (Formula One)
+  appears under season-championship titles. Matching is always on IDs.
+
+### Article universe (`reports/qa/unresolved_titles.csv`)
+- **E. Section redirects** are logged as unresolved (decision), except `MotoGP` →
+  `Grand_Prix_motorcycle_racing` (`config.articles.allowed_section_redirects`). Currently rejected:
+  `2026_Abu_Dhabi_Grand_Prix` (re-check at the freeze with `make articles REFRESH=1`) and `F1_TV`
+  (so the `core` group has no F1 TV article).
+- **F. No Jolpica URL** for seven 2025 drivers: Drugovich, Dunne, Fuoco, A. Leclerc, Martins, O'Ward, Shields.
+- **G. Missing page:** Jolpica's 2026 R7 URL `2026_Barcelona-Catalunya` does not exist.
+- **H. "Bahrain Grand Prix in Malaysia" does resolve** (unlike SPEC §5.1), to the 2026 race page; it is kept
+  as `race_year`.
+- Humans can add any of these to `articles_manual.csv`. Do it **before** a full pageview run: a title added
+  later is only in the stored rows if it matched `title_regex`.
+
+### Calendar
+- **I.** OpenF1 also lists a cancelled 2023 Emilia Romagna (Imola) race; it is kept as a cancelled row.
+
+### Manual files (SPEC §8)
+- **J.** The §8 example rows have no `source_url`, which §8 says must fail the build. **Decision:** the files
+  ship with headers only; examples are in `docs/manual_file_examples.md`.
