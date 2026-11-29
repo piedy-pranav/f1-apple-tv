@@ -5,6 +5,7 @@ import hashlib
 import json
 import logging
 import time
+import warnings
 from pathlib import Path
 from typing import Callable
 from urllib.parse import urlencode
@@ -110,3 +111,91 @@ def jolpica_pages(client: CachedClient, endpoint: str, cache_if=None) -> list[di
         offset += int(data["limit"])
         if offset >= int(data["total"]):
             return pages
+
+
+# ---------------------------------------------------------------- manual files (SPEC §8)
+ACCESS_TYPES = (
+    "free_to_air", "pay_tv", "pay_tv_plus_some_fta", "subscription_streaming",
+    "subscription_streaming_exclusive", "mixed",
+)
+# name -> columns by type; every column not listed stays a string
+MANUAL_SCHEMAS = {
+    "race_exceptions_manual.csv": {
+        "keys": ["season", "round"],
+        "columns": ["season", "round", "us_free_to_watch", "us_simulcast_partner",
+                    "us_tubi_altcast", "source_url", "notes"],
+        "int": ["season", "round"], "bool": ["us_free_to_watch", "us_tubi_altcast"],
+    },
+    "treatment_manual.csv": {
+        "keys": ["country_code", "season"],
+        "columns": ["country_code", "season", "broadcaster_primary", "access_type", "fta_races",
+                    "f1tv_pro_available", "source_url", "notes"],
+        "int": ["season", "fta_races"], "bool": ["f1tv_pro_available"],
+    },
+    "viewership_us_manual.csv": {
+        "keys": ["season", "round"],
+        "columns": ["season", "round", "race_name", "network", "avg_viewers", "peak_viewers",
+                    "measurement", "source_url", "notes"],
+        "int": ["season", "round", "avg_viewers", "peak_viewers"], "bool": [],
+    },
+}
+
+
+class ManualFileError(SystemExit):
+    pass
+
+
+def load_manual(name: str, directory: Path = REFERENCE):
+    """Read and validate a manual CSV. Header-only files give an empty, typed frame."""
+    import pandas as pd
+
+    schema = MANUAL_SCHEMAS[name]
+    path = directory / name
+
+    def fail(message: str):
+        raise ManualFileError(f"{path.name}: {message}")
+
+    if not path.exists():
+        fail("file not found")
+    try:
+        with warnings.catch_warnings():
+            # pandas only warns when it drops extra fields (e.g. an unquoted comma in notes).
+            warnings.simplefilter("error", pd.errors.ParserWarning)
+            df = pd.read_csv(path, dtype=str, keep_default_na=False, index_col=False)
+    except (pd.errors.ParserError, pd.errors.ParserWarning) as exc:
+        fail(f"cannot parse (quote any value that contains a comma): {exc}")
+    missing = [c for c in schema["columns"] if c not in df.columns]
+    if missing:
+        fail(f"missing column(s) {missing}")
+    df = df[schema["columns"]].apply(lambda s: s.str.strip())
+
+    def lines(mask) -> list[int]:
+        return [int(i) + 2 for i in df.index[mask]]  # 1-based, after the header
+
+    for column in [*schema["keys"], "source_url"]:
+        blank = df[column] == ""
+        if blank.any():
+            fail(f"missing {column} on line(s) {lines(blank)}")
+    bad_url = ~df["source_url"].str.match(r"https?://\S+$")
+    if bad_url.any():
+        fail(f"source_url is not an http(s) URL on line(s) {lines(bad_url)}")
+    if "access_type" in df:
+        unknown = ~df["access_type"].isin(ACCESS_TYPES)
+        if unknown.any():
+            fail(f"unknown access_type {sorted(set(df.loc[unknown, 'access_type']))} on line(s) "
+                 f"{lines(unknown)}; allowed: {list(ACCESS_TYPES)}")
+    for column in schema["int"]:
+        bad = (df[column] != "") & ~df[column].str.fullmatch(r"\d+")
+        if bad.any():
+            fail(f"{column} must be a whole number without separators, line(s) {lines(bad)}")
+        df[column] = pd.to_numeric(df[column].replace("", None)).astype("Int64")
+    for column in schema["bool"]:
+        lowered = df[column].str.lower()
+        bad = ~lowered.isin(["true", "false", ""])
+        if bad.any():
+            fail(f"{column} must be true, false or blank, line(s) {lines(bad)}")
+        df[column] = lowered.map({"true": True, "false": False, "": None}).astype("boolean")
+    dupes = df.duplicated(schema["keys"], keep=False)
+    if dupes.any():
+        fail(f"duplicate key {schema['keys']} on line(s) {lines(dupes)}")
+    return df

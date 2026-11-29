@@ -1,0 +1,4 @@
+race_id,season,round,race_name,jolpica_start_utc,openf1_start_utc,diff_minutes,used
+2024_21,2024,21,São Paulo Grand Prix,2024-11-03T17:00:00+00:00,2024-11-03T15:30:00+00:00,-90.0,openf1
+2024_22,2024,22,Las Vegas Grand Prix,2024-11-23T06:00:00+00:00,2024-11-24T06:00:00+00:00,1440.0,openf1
+2026_04,2026,4,Miami Grand Prix,2026-05-03T20:00:00+00:00,2026-05-03T17:00:00+00:00,-180.0,openf1
