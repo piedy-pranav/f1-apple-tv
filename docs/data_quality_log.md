@@ -47,3 +47,12 @@ Where these conflict with SPEC.md or with the seeded list above, this section is
 ### Manual files (SPEC §8)
 - **J.** The §8 example rows have no `source_url`, which §8 says must fail the build. **Decision:** the files
   ship with headers only; examples are in `docs/manual_file_examples.md`.
+
+### Found in the step 3 smoke test
+- **K. Quoted fields.** The files write an empty `item_id` as two quote characters (`""`), and wrap titles
+  that contain a quote in quotes with backslash escapes. The puller removes this quoting.
+- **L. Blank or older `item_id`.** Some rows for pages in the article set have no QID
+  (`2026_Miami_Grand_Prix` on 2026-05-03) or a different one (`Scuderia_AlphaTauri`, `Sauber`). Rows are
+  matched on `item_id`, then `page_id` (`common.match_articles`).
+- **M. Extra columns.** `pageviews/*.parquet` has `low_coverage`; `country_totals_daily.parquet` has
+  `min_views` and `low_coverage`.

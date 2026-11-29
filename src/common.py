@@ -113,6 +113,38 @@ def jolpica_pages(client: CachedClient, endpoint: str, cache_if=None) -> list[di
             return pages
 
 
+def is_low_coverage(cfg: dict, day, country_code: str) -> bool:
+    """True for rows from partial or older-method files (config.data_quality)."""
+    quality = cfg["data_quality"]
+    iso = day.isoformat()
+    if iso in quality["low_coverage_days"] or iso in quality["partial_days"]:
+        return True
+    start, end = quality["us_low_coverage_window"]
+    return country_code == "US" and start <= iso <= end
+
+
+def load_articles(directory: Path = REFERENCE):
+    import pandas as pd
+
+    path = directory / "articles.csv"
+    if not path.exists():
+        raise SystemExit("articles.csv not found: run `make articles` first")
+    return pd.read_csv(path, dtype={"item_id": str}, keep_default_na=False)
+
+
+def match_articles(rows, articles):
+    """Index into `articles` for each pageview row (NA if none): by item_id, else by page_id.
+
+    The page_id fallback matters: the files leave item_id blank for some pages that have a QID today.
+    """
+    import pandas as pd
+
+    with_qid = articles[articles["item_id"] != ""]
+    by_qid = dict(zip(with_qid["item_id"], with_qid.index))
+    by_page = dict(zip(articles["page_id"].astype(int), articles.index))
+    return rows["item_id"].map(by_qid).fillna(rows["page_id"].map(by_page)).astype("Int64")
+
+
 # ---------------------------------------------------------------- manual files (SPEC §8)
 ACCESS_TYPES = (
     "free_to_air", "pay_tv", "pay_tv_plus_some_fta", "subscription_streaming",
