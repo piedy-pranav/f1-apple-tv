@@ -45,7 +45,9 @@ make all
 
 This creates `.venv` if needed, then runs `articles`, `races`, `controls`, `pageviews`, `panel` and `qa`.
 Days already marked `ok` in `data/processed/pull_manifest.csv` are not downloaded again, so on a clone
-with the committed data it takes minutes. API responses are cached in `data/cache/`.
+with the committed data it takes minutes. API responses are cached in `data/cache/`. The race-data API
+(Jolpica) allows only a few hundred calls an hour: if you see `rate limited` messages, let it wait.
+Interrupting is safe, because finished calls stay cached.
 
 To download every day again (about 30 GB uncompressed; about 10 minutes on 2026-11-29):
 

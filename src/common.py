@@ -39,11 +39,22 @@ def get_logger(name: str) -> logging.Logger:
     return logging.getLogger(name)
 
 
+class _LoggedRetry(Retry):
+    """Say why a request is stalling instead of sleeping silently on a rate limit."""
+
+    def sleep(self, response=None):
+        if response is not None and response.status == 429:
+            wait = response.headers.get("Retry-After", "a backoff interval of")
+            logging.getLogger("http").warning("rate limited (HTTP 429); waiting %s s before retrying", wait)
+        super().sleep(response)
+
+
 def make_session(cfg: dict, max_retries: int = 5) -> requests.Session:
     """Session with the configured User-Agent and exponential backoff on 429/5xx."""
-    retry = Retry(
+    retry = _LoggedRetry(
         total=max_retries,
         backoff_factor=2.0,
+        backoff_max=60,
         status_forcelist=(429, 500, 502, 503, 504),
         allowed_methods=("GET",),
         respect_retry_after_header=True,
@@ -61,7 +72,8 @@ class CachedClient:
     """GET JSON with an on-disk cache and a minimum delay between live calls."""
 
     def __init__(self, cfg: dict, namespace: str, min_interval: float, refresh: bool = False):
-        self.session = make_session(cfg, max_retries=6)
+        # Generous: Jolpica's hourly limit can mean many short waits in a row.
+        self.session = make_session(cfg, max_retries=40)
         self.cache_dir = CACHE / namespace
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.min_interval = min_interval
