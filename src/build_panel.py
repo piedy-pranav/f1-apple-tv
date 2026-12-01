@@ -15,7 +15,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 from common import (PROCESSED, QA, REFERENCE, get_logger, is_low_coverage, load_articles,
-                    load_config, load_manual, match_articles)
+                    load_config, load_manual, match_articles, us_access_tier)
 
 log = get_logger("build_panel")
 
@@ -26,7 +26,8 @@ TREATMENT_COLUMNS = ["broadcaster_primary", "access_type", "fta_races", "f1tv_pr
                      "treatment_source_url", "treatment_notes"]
 DAILY_COLUMNS = [
     "date", "country_code", "article_group", "views", "n_articles", "views_en_total", "views_norm",
-    "is_treated", "season", "days_to_nearest_race", "nearest_race_id", "has_gap",
+    "is_treated", "is_reverse_treated", "in_model_window", "season", "days_to_nearest_race",
+    "nearest_race_id", "us_access_tier", "has_gap",
 ]
 SIZE_LIMIT_MB = 50
 
@@ -60,6 +61,15 @@ def article_groups(cfg: dict, articles: pd.DataFrame) -> pd.Series:
     if F1_TOTAL in set(groups):
         sys.exit(f"{F1_TOTAL} is computed; do not use it as a group name in config.article_groups")
     return groups
+
+
+def model_window_flags(cfg, countries: pd.Series, dates: pd.Series) -> tuple[pd.Series, pd.Series]:
+    """D6: (is_reverse_treated, in_model_window). A country with a model_start is out before it."""
+    reverse = countries.isin(cfg["countries"].get("reverse_treated", []))
+    inside = pd.Series(True, index=countries.index)
+    for code, start in cfg["countries"].get("model_start", {}).items():
+        inside &= ~((countries == code) & (pd.to_datetime(dates) < pd.Timestamp(start)))
+    return reverse, inside
 
 
 def build_daily(cfg, pageviews, articles, totals, races) -> pd.DataFrame:
@@ -96,11 +106,23 @@ def build_daily(cfg, pageviews, articles, totals, races) -> pd.DataFrame:
     days["days_to_nearest_race"] = delta[np.arange(len(days)), nearest]
     days["nearest_race_id"] = races["race_id"].to_numpy()[nearest]
     daily = daily.merge(days, on="date", how="left", validate="m:1")
+    daily["is_reverse_treated"], daily["in_model_window"] = model_window_flags(
+        cfg, daily["country_code"], daily["date"])
+    daily["us_access_tier"] = daily["nearest_race_id"].map(
+        dict(zip(races["race_id"], tier_for(races))))
 
     flags = daily[["date", "country_code"]].drop_duplicates()
     flags["has_gap"] = [is_low_coverage(cfg, d, c) for d, c in zip(flags["date"], flags["country_code"])]
     daily = daily.merge(flags, on=keys, how="left", validate="m:1")
     return daily[DAILY_COLUMNS].sort_values(["date", "country_code", "article_group"], ignore_index=True)
+
+
+def tier_for(races) -> pd.Series:
+    """US access tier per race, from the current manual exceptions (not the possibly stale races.csv)."""
+    exceptions = load_manual("race_exceptions_manual.csv").astype({"season": "int64", "round": "int64"})
+    base = races[["season", "round"]].astype("int64").merge(
+        exceptions[["season", "round", *EXCEPTION_COLUMNS]], on=["season", "round"], how="left")
+    return us_access_tier(base)
 
 
 def race_windows(cfg, races, ok_days) -> pd.DataFrame:
@@ -165,6 +187,10 @@ def donor_eligibility(cfg, panel, races, totals) -> pd.DataFrame:
     table["is_donor_core"] = table["country_code"].isin(cfg["countries"]["core_donors"])
     table["is_donor_auto"] = (~table["is_treated"]
                               & (table["coverage"] >= cfg["countries"]["auto_donor_min_coverage"]))
+    # D6: a country modeled only from model_start cannot be a donor over a period that includes earlier dates.
+    for code, model_start in cfg["countries"].get("model_start", {}).items():
+        if start < date.fromisoformat(model_start):
+            table.loc[table["country_code"] == code, ["is_donor_core", "is_donor_auto"]] = False
     return table.sort_values(["coverage", "country_code"], ascending=[False, True], ignore_index=True)
 
 
@@ -184,8 +210,10 @@ def race_attributes(races) -> pd.DataFrame:
     if unknown := [k for k in zip(exceptions["season"], exceptions["round"]) if k not in known]:
         sys.exit(f"race_exceptions_manual.csv: (season, round) not in the calendar: {unknown}")
     base = base.merge(controls, on="race_id", how="left", validate="1:1")
-    return base.merge(exceptions.astype({"season": "int64", "round": "int64"})[
+    out = base.merge(exceptions.astype({"season": "int64", "round": "int64"})[
         ["season", "round", *EXCEPTION_COLUMNS]], on=["season", "round"], how="left", validate="1:1")
+    out["us_access_tier"] = us_access_tier(out)
+    return out
 
 
 def write_parquet(df: pd.DataFrame, name: str) -> None:
@@ -215,16 +243,20 @@ def main() -> None:
     attributes = race_attributes(races)
     panel = panel.merge(attributes, on="race_id", how="left", validate="m:1")
     panel["post"] = panel["season"] == POST_SEASON
-    panel["is_donor_core"] = panel["country_code"].isin(cfg["countries"]["core_donors"])
+    panel["is_donor_core"] = panel["country_code"].isin(
+        eligibility.loc[eligibility["is_donor_core"], "country_code"])
     panel["is_donor_auto"] = panel["country_code"].isin(
         eligibility.loc[eligibility["is_donor_auto"], "country_code"])
     panel = panel.merge(treatment.astype({"season": "int64"}), on=["country_code", "season"],
                         how="left", validate="m:1")
 
+    panel["is_reverse_treated"], panel["in_model_window"] = model_window_flags(
+        cfg, panel["country_code"], panel["race_date"])
     first = [
         "race_id", "season", "round", "country_code", "article_group", "window", "views_sum",
         "views_en_total_sum", "views_norm", "n_days_expected", "n_days_observed", "has_gap",
-        "is_treated", "post", "is_donor_core", "is_donor_auto", *TREATMENT_COLUMNS,
+        "is_treated", "is_reverse_treated", "in_model_window", "us_access_tier", "post",
+        "is_donor_core", "is_donor_auto", *TREATMENT_COLUMNS,
     ]
     panel = panel[first + [c for c in panel.columns if c not in first]]
     panel = panel.sort_values(["season", "round", "country_code", "article_group", "window"],

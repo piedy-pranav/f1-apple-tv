@@ -240,3 +240,35 @@ def load_manual(name: str, directory: Path = REFERENCE):
     if dupes.any():
         fail(f"duplicate key {schema['keys']} on line(s) {lines(dupes)}")
     return df
+
+
+US_ACCESS_TIERS = ("free_broadcast_abc", "cable_espn", "free_main_feed", "free_altcast_only",
+                   "paid_simulcast", "paywalled")
+LAS_VEGAS_2026_ROUND = 21  # fully free on Apple TV plus a Tubi altcast (docs/DECISIONS.md D4)
+
+
+def us_access_tier(df):
+    """US access tier per race (docs/NEXT_STEPS.md task 2). Needs season, round and the three
+    us_* exception columns; a blank exception value counts as not free / no partner / no altcast."""
+    import numpy as np
+    import pandas as pd
+
+    season = pd.to_numeric(df["season"])
+    free = df["us_free_to_watch"].fillna(False).astype(bool)
+    tubi = df["us_tubi_altcast"].fillna(False).astype(bool)
+    netflix = df["us_simulcast_partner"].fillna("").astype(str).eq("Netflix")
+    rnd = pd.to_numeric(df["round"])
+    post = season == 2026
+    conditions = [
+        (season <= 2025) & free,
+        season <= 2025,
+        post & free & ~tubi,
+        post & free & tubi & (rnd == LAS_VEGAS_2026_ROUND),
+        post & tubi,
+        post & netflix,
+        post,
+    ]
+    values = ["free_broadcast_abc", "cable_espn", "free_main_feed", "free_main_feed",
+              "free_altcast_only", "paid_simulcast", "paywalled"]
+    tier = pd.Series(np.select(conditions, values, default=""), index=df.index)
+    return tier.where(tier != "", None)

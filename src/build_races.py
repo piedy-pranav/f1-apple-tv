@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from common import (QA, REFERENCE, CachedClient, get_logger, jolpica_pages, load_config,
-                    load_manual)
+                    load_manual, us_access_tier)
 
 log = get_logger("build_races")
 
@@ -20,6 +20,7 @@ COLUMNS = [
     "race_id", "season", "round", "race_name", "circuit_id", "circuit_country", "race_date",
     "race_start_utc", "start_source", "us_start_et", "us_start_pt", "is_sprint_weekend",
     "is_cancelled", "openf1_meeting_key", "openf1_session_key", "jolpica_url", *EXCEPTION_COLUMNS,
+    "us_access_tier",
 ]
 OPENF1_FIELDS = {"date_start", "meeting_key", "session_key", "is_cancelled", "country_name",
                  "location", "circuit_key"}
@@ -145,6 +146,7 @@ def main() -> None:
         sys.exit(f"race_exceptions_manual.csv: (season, round) not in the calendar: {unknown}")
     df = df.merge(exceptions.astype({"season": "int64"})[["season", "round", *EXCEPTION_COLUMNS]],
                   on=["season", "round"], how="left")
+    df["us_access_tier"] = us_access_tier(df).where(~df["is_cancelled"], None)
     df = df[COLUMNS].sort_values(["race_start_utc"]).reset_index(drop=True)
     if df["race_id"].duplicated().any():
         sys.exit("duplicate race_id")

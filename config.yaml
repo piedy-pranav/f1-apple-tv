@@ -25,6 +25,10 @@ countries:
   treated: ["US"]
   core_donors: ["GB", "CA", "AU", "IN", "IE", "NZ"]
   auto_donor_min_coverage: 0.8    # §7.4
+  # D6: India's broadcaster changed in 2024 (F1 TV Pro -> FanCode, much cheaper): a reverse treatment.
+  # Modeling uses its data only from model_start; it is not a donor for windows that include 2023.
+  reverse_treated: ["IN"]
+  model_start: {IN: "2024-01-01"}
 panel:
   weekend_window_days: [-2, 1]    # race_date-2 (Fri) .. race_date+1 (Mon), UTC dates
   baseline_window_days: [-14, -8] # a quiet week before the race, used for robustness

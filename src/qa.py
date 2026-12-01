@@ -270,7 +270,8 @@ def donors_section(report: Report):
                f"{', '.join(chosen['country_code'])}\n")
     core = table[table["is_donor_core"]][["country_code", "country", "n_weekends_with_views",
                                           "n_pre_weekends", "coverage", "is_donor_auto"]]
-    report.add("Core donors:\n")
+    report.add("Core donors (India is listed in `config.countries.core_donors` but excluded from the donor "
+               "flags: it is reverse-treated and modeled only from 2024, DECISIONS D6):\n")
     report.add(md_table(core))
     failing = core.loc[~core["is_donor_auto"], "country_code"].tolist()
     report.check("Core donors pass the coverage rule", "PASS" if not failing else "WARN",
