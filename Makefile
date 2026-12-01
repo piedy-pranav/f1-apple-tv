@@ -8,7 +8,7 @@ PV_ARGS = $(if $(DATES),--dates $(DATES)) $(if $(START),--start $(START)) $(if $
 # REFRESH=1 ignores cached API responses (use at the data freeze)
 API_ARGS = $(if $(REFRESH),--refresh)
 
-.PHONY: help setup articles races controls pageviews regression panel qa all
+.PHONY: help setup articles races controls pageviews regression manual panel qa all
 
 help:  ## List the targets
 	@grep -E '^[a-z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-10s %s\n", $$1, $$2}'
@@ -33,7 +33,10 @@ pageviews:  ## Download and filter pageviews (full run: ~27 GB; DATES=... for sp
 regression:  ## Check the six reference values of SPEC 7.5
 	$(PYTHON) src/qa.py --regression
 
-panel:  ## Build the daily and race-weekend panels
+manual:  ## Import data/reference/f1_manual_files.xlsx into the three manual CSVs
+	$(PYTHON) src/import_manual.py
+
+panel: manual  ## Build the daily and race-weekend panels
 	$(PYTHON) src/build_panel.py
 
 qa:  ## Write reports/qa/qa_report.md and plots
