@@ -272,3 +272,10 @@ def us_access_tier(df):
               "free_altcast_only", "paid_simulcast", "paywalled"]
     tier = pd.Series(np.select(conditions, values, default=""), index=df.index)
     return tier.where(tier != "", None)
+
+
+def load_viewership():
+    """viewership_us_manual.csv plus is_big_data_panel (D2: `measurement` mentions Nielsen Big Data)."""
+    df = load_manual("viewership_us_manual.csv")
+    df["is_big_data_panel"] = df["measurement"].str.contains("big data", case=False, regex=False)
+    return df

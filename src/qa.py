@@ -11,7 +11,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 from common import (PROCESSED, QA, REFERENCE, get_logger, load_articles, load_config, load_manual,
-                    match_articles)
+                    load_viewership, match_articles)
 
 matplotlib.use("Agg")
 import matplotlib.dates as mdates  # noqa: E402
@@ -367,47 +367,100 @@ def plot_kept_rows(report: Report, manifest: pd.DataFrame):
     report.add("## Kept rows per day\n\n![Kept rows per day](kept_rows_per_day.png)\n")
 
 
+PROXY_START, PROXY_END = pd.Timestamp("2023-09-20"), pd.Timestamp("2025-12-31")
+PROXY_CONFLICT = (2024, 16)  # Italy 2024: the one CONFLICT row kept in the workbook (DECISIONS D8)
+
+
+def correlations(sample: pd.DataFrame) -> dict:
+    """Pearson and Spearman of log(views_norm) vs log(avg_viewers). Spearman is unaffected by the logs."""
+    n = len(sample)
+    if n < 3:
+        return {"n": n, "pearson": np.nan, "spearman": np.nan, "verdict": "n/a"}
+    x = np.log(sample["avg_viewers"].astype(float))
+    y = np.log(sample["views_norm"].astype(float))
+    pearson, spearman = float(x.corr(y)), float(x.rank().corr(y.rank()))
+    passed = [pearson >= PASS_CORRELATION, spearman >= PASS_CORRELATION]
+    verdict = "PASS" if all(passed) else "FAIL" if not any(passed) else "SPLIT"
+    return {"n": n, "pearson": pearson, "spearman": spearman, "verdict": verdict}
+
+
 def proxy_validation(report: Report, panel: pd.DataFrame):
     report.add("## Proxy validation (go/no-go)\n")
-    viewership = load_manual("viewership_us_manual.csv")
-    viewership = viewership[viewership["season"].isin([2024, 2025]) & viewership["avg_viewers"].notna()]
+    viewership = load_viewership()
+    viewership = viewership[viewership["avg_viewers"].notna()]
     scatter = QA / "proxy_validation.png"
     if viewership.empty:
         scatter.unlink(missing_ok=True)
-        message = "manual viewership file empty (no 2024-2025 rows with avg_viewers): no verdict yet"
+        message = "manual viewership file has no rows with avg_viewers: no verdict yet"
         report.add(f"**NOT RUN:** {message}.\n")
         report.check("Proxy validation", "WARN", message)
         return
     us = panel[(panel["country_code"] == "US") & (panel["window"] == "weekend")
                & (panel["article_group"] == "f1_total")]
+    us = us[pd.to_datetime(us["race_date"]).between(PROXY_START, PROXY_END)]
     joined = viewership.astype({"season": "int64", "round": "int64"}).merge(
-        us[["season", "round", "views_norm", "has_gap"]], on=["season", "round"], how="left")
-    usable = joined[joined["views_norm"].gt(0) & joined["avg_viewers"].gt(0) & ~joined["has_gap"].fillna(True)]
-    dropped = len(joined) - len(usable)
-    if len(usable) < 3:
-        message = f"only {len(usable)} usable race(s); at least 3 are needed"
+        us[["season", "round", "views_norm", "has_gap", "us_access_tier"]],
+        on=["season", "round"], how="inner")
+    in_sample = len(joined)
+    usable = joined[joined["views_norm"].gt(0) & joined["avg_viewers"].gt(0) & ~joined["has_gap"]]
+    excluded = in_sample - len(usable)
+    is_conflict = pd.Series([k == PROXY_CONFLICT for k in zip(usable["season"], usable["round"])],
+                            index=usable.index, dtype=bool)
+    big = usable["is_big_data_panel"]
+    variants = [
+        ("(a) all races", usable),
+        ("(b) excluding Nielsen Big Data races", usable[~big]),
+        ("(c) excluding Italy 2024 (CONFLICT row)", usable[~is_conflict]),
+        ("(d1) ABC (free broadcast) races only", usable[usable["us_access_tier"] == "free_broadcast_abc"]),
+        ("(d2) cable (ESPN) races only", usable[usable["us_access_tier"] == "cable_espn"]),
+    ]
+    results = [(label, correlations(sample)) for label, sample in variants]
+    base = results[0][1]
+    if base["verdict"] == "n/a":
+        message = f"only {base['n']} usable race(s); at least 3 are needed"
         report.add(f"**NOT RUN:** {message}.\n")
         report.check("Proxy validation", "WARN", message)
         return
-    x = np.log(usable["avg_viewers"].astype(float))
-    y = np.log(usable["views_norm"].astype(float))
-    pearson = float(x.corr(y))
-    spearman = float(x.rank().corr(y.rank()))
-    passed = [pearson >= PASS_CORRELATION, spearman >= PASS_CORRELATION]
-    verdict = "PASS" if all(passed) else "FAIL" if not any(passed) else "SPLIT (one passes, one fails)"
-    summary = (f"{verdict}: Pearson {pearson:.3f}, Spearman {spearman:.3f}, n = {len(usable)} races "
-               f"({dropped} excluded for gaps or no data); threshold {PASS_CORRELATION}")
-    fig, ax = plt.subplots(figsize=(6.5, 5))
+
+    def fmt(r, key):
+        return "n/a" if np.isnan(r[key]) else f"{r[key]:.3f}"
+
+    table = pd.DataFrame([{"sample": label, "N": r["n"], "Pearson": fmt(r, "pearson"),
+                           "Spearman": fmt(r, "spearman"), "verdict": r["verdict"]} for label, r in results])
+    verdict = base["verdict"]
+    changed = [label for label, r in results[1:3] if r["verdict"] != verdict]
+    summary = (f"{verdict}: Pearson {base['pearson']:.3f}, Spearman {base['spearman']:.3f}, N = {base['n']} "
+               f"races (threshold {PASS_CORRELATION}; {excluded} of {in_sample} races excluded for gaps or "
+               "no data)")
+    report.add(f"Sample: US `f1_total` weekend `views_norm`, races dated {PROXY_START.date()} to "
+               f"{PROXY_END.date()}, without `has_gap` races. Correlations are of log(views_norm) with "
+               "log(avg_viewers). Rule: PASS if both are >= "
+               f"{PASS_CORRELATION}, FAIL if both are below, otherwise SPLIT. The verdict is for (a); (d) is "
+               "descriptive.\n")
+    report.add(md_table(table))
+    report.add("Verdict for (a): **" + summary + "**.\n")
+    report.add("Variants (b) and (c) " + ("**change** the verdict: " + "; ".join(changed) if changed else
+               "do not change the verdict") + ".\n")
+    report.add("Racing audiences measured with Nielsen Big Data + Panel (late 2025) may not be comparable "
+               "with earlier ones (DECISIONS D2); (b) shows the effect of leaving them out.\n")
+
+    fig, ax = plt.subplots(figsize=(6.8, 5))
     style(ax)
-    for season, color, marker in zip([2024, 2025], SERIES, ["o", "s"]):
-        part = usable["season"] == season
-        ax.scatter(x[part], y[part], s=45, color=color, marker=marker, edgecolor="white", label=str(season))
+    ax.grid(axis="x", color=GRID, linewidth=0.8)
+    for tier, color, label in [("free_broadcast_abc", SERIES[0], "ABC (free broadcast)"),
+                               ("cable_espn", SERIES[1], "Cable (ESPN/ESPN2)")]:
+        for is_big, marker, suffix in [(False, "o", ""), (True, "D", ", Nielsen Big Data")]:
+            part = usable[(usable["us_access_tier"] == tier) & (usable["is_big_data_panel"] == is_big)]
+            if part.empty:
+                continue
+            ax.scatter(np.log(part["avg_viewers"].astype(float)), np.log(part["views_norm"].astype(float)),
+                       s=45, color=color, marker=marker, edgecolor="white", label=label + suffix)
     ax.set_xlabel("log(average US TV viewers)", color=MUTED, fontsize=9)
     ax.set_ylabel("log(US race-weekend views_norm)", color=MUTED, fontsize=9)
-    ax.legend(frameon=False, fontsize=8)
-    ax.set_title("US TV audience vs Wikipedia attention", loc="left", fontsize=12, color=INK)
+    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    ax.set_title("US TV audience vs Wikipedia attention, 2023-09 to 2025", loc="left", fontsize=12, color=INK)
     save(fig, "proxy_validation.png")
-    report.add(f"**{summary}**\n\n![Proxy validation scatter](proxy_validation.png)\n")
+    report.add("![Proxy validation scatter](proxy_validation.png)\n")
     report.check("Proxy validation", "PASS" if verdict == "PASS" else "WARN", summary)
 
 
