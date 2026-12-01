@@ -6,6 +6,23 @@
 
 > **Instructions for Claude Code:** This file is the source of truth. Build the pipeline in the order of §10. Test every step on a small sample before running it in full. **Ask before starting the full pageview download (§6.3).** Never invent values in the manual files (§8). If an API response differs from what this spec says, stop and report the difference; don't silently work around it. Commit after each completed step.
 
+
+> **As built (read this first).** The pipeline was built from this spec and then changed where real data
+> differed. Where this file and these notes disagree, the notes win; the full list is in
+> [`docs/data_quality_log.md`](docs/data_quality_log.md) and the later data decisions D1-D9 are in
+> [`docs/DECISIONS.md`](docs/DECISIONS.md), which overrides this file wherever they conflict.
+> - **Join key:** `page_id` only (§6.1, §7.3). `item_id` is wrong on 344 source rows in 2026-07-17..09-30.
+> - **Gap flags:** the panels carry `has_gap`. It covers days not `ok` in the manifest, partial days
+>   (`data_quality.partial_days`), older-method days (threshold 450, `data_quality.low_coverage_days`) and all
+>   US rows from 2023-02-06 to 2023-09-19. Pageview parquet rows carry `low_coverage`.
+> - **Section redirects** (e.g. `F1_TV`) are rejected as unresolved unless allowed in
+>   `config.articles.allowed_section_redirects` (`MotoGP`).
+> - **Manual files** come from `data/reference/f1_manual_files.xlsx` via `make manual` (D9); do not edit the CSVs.
+> - **Extra columns:** `us_access_tier`, `is_reverse_treated`, `in_model_window` (D2, D4, D6); `is_us_specific`
+>   also covers Haas and US circuit pages; `baseline_window_days` is now `[-5, -3]`.
+> - **Donors:** India is excluded from the donor flags because it is reverse-treated (D6).
+> - **Extra make targets:** `manual`, `regression`; `panel` depends on `manual`.
+
 ---
 
 ## 1. Research context (why this data exists)
@@ -96,7 +113,7 @@ countries:
   auto_donor_min_coverage: 0.8    # §7.4
 panel:
   weekend_window_days: [-2, 1]    # race_date-2 (Fri) .. race_date+1 (Mon), UTC dates
-  baseline_window_days: [-14, -8] # a quiet week before the race, used for robustness
+  baseline_window_days: [-5, -3]  # Tue-Thu of race week (the old [-14, -8] held another race weekend for 78 of 93 races)
   views_scale: 1000000            # normalized views per 1M en.wikipedia views
 article_groups:                    # entity_type -> analysis group (the team may edit this)
   f1_main: casual
@@ -172,7 +189,7 @@ Record `page_id`, the canonical `title`, `item_id` (Wikidata QID from `pageprops
 
 | column | type | description |
 |---|---|---|
-| item_id | str | Wikidata QID (primary join key; may be empty) |
+| item_id | str | Wikidata QID (informational; **not** the join key, page_id is) |
 | page_id | int | en.wikipedia page id (secondary join key) |
 | title | str | canonical title |
 | input_title | str | title before redirect resolution |
@@ -197,7 +214,7 @@ Deduplicate on `item_id`, or on `page_id` when the QID is empty. One article may
 - Each file is about 16–25 MB and 340k–400k rows. **There is no header row.** Tab-separated, 7 columns, in this order:
   `country, country_code, project, page_id, page_title, item_id, views`
   - `views` is a noisy integer (Gaussian differential-privacy noise). The release threshold is >90 for lower-risk countries, so values near 90 are less reliable.
-  - `page_title` may be a redirect title, so **never join on title**. Join on `item_id`, falling back to `page_id`.
+  - `page_title` may be a redirect title, so **never join on title**. **Join on `page_id` only** (as built): `item_id` is blank or wrong on some rows, see `docs/data_quality_log.md`.
   - Rows are sorted by country name, so non-English text at the top is normal.
 - Available range: 2023-02-06 → present (published daily, about one day behind).
 
@@ -251,7 +268,7 @@ Optional, only if time permits: the safety-car count from OpenF1 `/v1/race_contr
 
 ### 7.3 `src/build_panel.py`
 
-Join kept pageview rows to `articles.csv` (on `item_id`, else `page_id`) to get `article_group`. Rows that only matched the regex go to group `unassigned` and are excluded from the panels but kept in the raw parquet.
+Join kept pageview rows to `articles.csv` (on `page_id` only, as built) to get `article_group`. Rows that only matched the regex go to group `unassigned` and are excluded from the panels but kept in the raw parquet.
 
 **`panel_daily.parquet`** (country × date × article_group):
 `date, country_code, article_group, views, n_articles, views_en_total, views_norm` (= views / views_en_total × `views_scale`), `is_treated, season, days_to_nearest_race, nearest_race_id`.

@@ -13,6 +13,7 @@ log = get_logger("build_articles")
 
 MEDIAWIKI_API = "https://en.wikipedia.org/w/api.php"
 US_COUNTRY_NAMES = {"USA", "United States"}
+US_TEAM_IDS = {"cadillac", "haas"}  # US-based teams (Haas F1 Team, Cadillac)
 # When several candidates resolve to one page, the earliest type here names the row
 # (manual rows always beat Jolpica rows). E.g. the Las Vegas "circuit" URL is the
 # Las Vegas Grand Prix page, so it is kept as race_generic.
@@ -66,9 +67,10 @@ def jolpica_candidates(client: CachedClient, seasons: list[int]) -> tuple[list[d
             add_url(d, "driver", season, f"{d['givenName']} {d['familyName']} ({d['driverId']})",
                     is_us=d.get("nationality") == "American")
         for c in rows(season, "constructors", "ConstructorTable", "Constructors"):
-            add_url(c, "team", season, c["constructorId"], is_us=c["constructorId"] == "cadillac")
+            add_url(c, "team", season, c["constructorId"], is_us=c["constructorId"] in US_TEAM_IDS)
         for c in rows(season, "circuits", "CircuitTable", "Circuits"):
-            add_url(c, "circuit", season, c["circuitId"])
+            add_url(c, "circuit", season, c["circuitId"],
+                    is_us=c["Location"]["country"] in US_COUNTRY_NAMES)
         found.append(candidate(f"{season}_Formula_One_World_Championship", "season",
                                season=season, ref=str(season)))
     return found, unusable

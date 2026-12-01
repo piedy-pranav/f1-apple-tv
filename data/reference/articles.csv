@@ -10,7 +10,7 @@ Q173083,7767,Circuit_Zandvoort,Circuit_Zandvoort,circuit,race_specific,,,jolpica
 Q171404,614878,Circuit_de_Barcelona-Catalunya,Circuit_de_Barcelona-Catalunya,circuit,race_specific,,,jolpica,False,2023;2024;2025;2026
 Q171400,742587,Circuit_de_Monaco,Circuit_de_Monaco,circuit,race_specific,,,jolpica,False,2023;2024;2025;2026
 Q172851,948477,Circuit_de_Spa-Francorchamps,Circuit_de_Spa-Francorchamps,circuit,race_specific,,,jolpica,False,2023;2024;2025;2026
-Q59626,28663179,Circuit_of_the_Americas,Circuit_of_the_Americas,circuit,race_specific,,,jolpica,False,2023;2024;2025;2026
+Q59626,28663179,Circuit_of_the_Americas,Circuit_of_the_Americas,circuit,race_specific,,,jolpica,True,2023;2024;2025;2026
 Q171356,617486,Hungaroring,Hungaroring,circuit,race_specific,,,jolpica,False,2023;2024;2025;2026
 Q171313,947056,Imola_Circuit,Imola_Circuit,circuit,race_specific,,,jolpica,False,2024;2025
 Q171387,952521,Interlagos_Circuit,Interlagos_Circuit,circuit,race_specific,,,jolpica,False,2023;2024;2025;2026
@@ -18,7 +18,7 @@ Q102141307,65767280,Jeddah_Corniche_Circuit,Jeddah_Corniche_Circuit,circuit,race
 Q547535,5586342,Lusail_International_Circuit,Lusail_International_Circuit,circuit,race_specific,,,jolpica,False,2023;2024;2025;2026
 Q126193406,80044756,Madring,Madring,circuit,race_specific,,,jolpica,False,2026
 Q171390,11170175,Marina_Bay_Street_Circuit,Marina_Bay_Street_Circuit,circuit,race_specific,,,jolpica,False,2023;2024;2025;2026
-Q106544792,67431068,Miami_International_Autodrome,Miami_International_Autodrome,circuit,race_specific,,,jolpica,False,2023;2024;2025;2026
+Q106544792,67431068,Miami_International_Autodrome,Miami_International_Autodrome,circuit,race_specific,,,jolpica,True,2023;2024;2025;2026
 Q171417,952083,Monza_Circuit,Monza_Circuit,circuit,race_specific,,,jolpica,False,2023;2024;2025;2026
 Q171566,1219699,Red_Bull_Ring,Red_Bull_Ring,circuit,race_specific,,,jolpica,False,2023;2024;2025;2026
 Q172738,944336,Sepang_International_Circuit,Sepang_International_Circuit,circuit,race_specific,,,jolpica,False,2026
@@ -213,7 +213,7 @@ Q98930155,65240620,Alpine_F1_Team,Alpine_F1_Team,team,team,,,jolpica,False,2023;
 Q25412511,63473867,Aston_Martin_in_Formula_One,Aston_Martin_in_Formula_One,team,team,,,jolpica,False,2023;2024;2025;2026
 Q113640151,71605730,Audi_in_Formula_One,Audi_in_Formula_One,team,team,,,jolpica,False,2026
 Q131323401,78446100,Cadillac_in_Formula_One,Cadillac_in_Formula_One,team,team,,,manual,True,2026
-Q16300222,42094020,Haas_F1_Team,Haas_F1_Team,team,team,,,jolpica,False,2023;2024;2025;2026
+Q16300222,42094020,Haas_F1_Team,Haas_F1_Team,team,team,,,jolpica,True,2023;2024;2025;2026
 Q172030,20994,McLaren,McLaren,team,team,,,jolpica,False,2023;2024;2025;2026
 Q65954812,25098794,Mercedes-Benz_in_Formula_One,Mercedes-Benz_in_Formula_One,team,team,,,jolpica,False,2023;2024;2025;2026
 Q124350606,75902409,Racing_Bulls,Racing_Bulls,team,team,,,jolpica,False,2024;2025;2026
