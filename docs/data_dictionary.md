@@ -11,12 +11,16 @@ Every column of every built file. Known problems are in [data_quality_log.md](da
    Small countries therefore have many zeros.
 3. **Null means unknown.** Race windows with no observed day have null sums. In `panel_daily`, a date with
    no usable file is simply absent (no row).
-4. **Filter on `has_gap`.** It marks windows or days affected by missing files, partial files, or the
-   older-method rows (threshold 450), including all US data before 2023-09-20.
-5. **`baseline` is not always quiet.** The window (days -14 to -8) often contains another race weekend,
-   because races are one or two weeks apart. See the QA report.
+4. **Filter on `has_gap == False` and `in_model_window == True`.** `has_gap` marks windows or days affected
+   by missing files, partial files, or the older-method rows (threshold 450), including all US data before
+   2023-09-20. `in_model_window` is false for India before 2024 (see *India* below).
+5. **`baseline` is Tue-Thu of race week** (days -5 to -3, set in `config.panel`), so it never contains another
+   race weekend; the QA report checks this.
 6. **Dates are UTC.** A Saturday-night Las Vegas race has a Sunday `race_date`.
-7. **`NA` is Namibia.** When reading these CSVs with pandas, pass `keep_default_na=False, na_values=[""]`.
+7. **India is reverse-treated (DECISIONS D6).** Its broadcaster changed in 2024 from F1 TV Pro only to FanCode,
+   which made watching much cheaper. Use IN only from 2024-01-01 (`in_model_window`), never as a donor for a
+   window that spans 2023-2024, and consider a separate 2023 vs 2024 event study. `is_reverse_treated` marks it.
+8. **`NA` is Namibia.** When reading these CSVs with pandas, pass `keep_default_na=False, na_values=[""]`.
 
 ## Article groups
 
@@ -44,7 +48,7 @@ One row per **race × country × article_group × window**, for races that were 
 | round | int | round number in the season |
 | country_code | str | two-letter country code from the Wikimedia files |
 | article_group | str | see *Article groups* |
-| window | str | `weekend` (race_date −2 to +1, Fri–Mon) or `baseline` (−14 to −8); set in `config.panel` |
+| window | str | `weekend` (race_date −2 to +1, Fri–Mon) or `baseline` (race_date −5 to −3, Tue–Thu); set in `config.panel` |
 | views_sum | int, nullable | pageviews of the group over the observed days of the window; null if none observed |
 | views_en_total_sum | int, nullable | all en.wikipedia views released for the country over the same days |
 | views_norm | float | views_sum / views_en_total_sum × 1,000,000; null if the denominator is null or 0 |
@@ -52,9 +56,12 @@ One row per **race × country × article_group × window**, for races that were 
 | n_days_observed | int | days with an `ok` file that had rows for this country |
 | has_gap | bool | true if any day in the window is not `ok` in the manifest (including not yet published), is a partial or older-method day, or (US only) falls in 2023-02-06 to 2023-09-19. A country simply absent on an `ok` day does not set it: compare the two `n_days_*` columns |
 | is_treated | bool | country is in `config.countries.treated` (US); not a post × treated indicator |
+| is_reverse_treated | bool | country is in `config.countries.reverse_treated` (India): its broadcast got cheaper in 2024 (D6) |
+| in_model_window | bool | false for India (`IN`) when `race_date` < 2024-01-01 (`config.countries.model_start`), true otherwise. Filter on it |
+| us_access_tier | str, nullable | how the **US** could watch this race live; same on every country's rows. See *US access tiers* below |
 | post | bool | season == 2026 |
-| is_donor_core | bool | country is in `config.countries.core_donors` |
-| is_donor_auto | bool | non-treated country with `f1_total` views > 0 in at least 80% of race weekends dated 2023-09-20 to 2025-12-31 |
+| is_donor_core | bool | country is in `config.countries.core_donors`, except India (reverse-treated, so not a donor over a period that includes 2023) |
+| is_donor_auto | bool | non-treated country with `f1_total` views > 0 in at least 80% of race weekends dated 2023-09-20 to 2025-12-31; India excluded for the same reason |
 | broadcaster_primary | str, nullable | main broadcaster that country and season (treatment_manual.csv) |
 | access_type | str, nullable | `free_to_air`, `pay_tv`, `pay_tv_plus_some_fta`, `subscription_streaming`, `subscription_streaming_exclusive` or `mixed` |
 | fta_races | int, nullable | number of free-to-air races |
@@ -76,7 +83,26 @@ One row per **race × country × article_group × window**, for races that were 
 | us_simulcast_partner | str, nullable | US simulcast partner; same caveat |
 | us_tubi_altcast | bool, nullable | US Tubi alternate broadcast; same caveat |
 
-Null in the manual-file columns means "not entered", not "false".
+Null in the manual-file columns means "not entered", not "false". The race exception file lists only the races
+with an exception, so a race it does not list was not free and had no simulcast partner or altcast
+(`us_access_tier` treats blanks that way).
+
+### US access tiers
+
+Derived per race from `race_exceptions_manual.csv` by `common.us_access_tier` (in `races.csv` and both panels).
+`us_free_to_watch = true` means a free way to watch the live race existed in the US: the Apple TV app, Tubi, ABC
+broadcast TV or Univision (D4).
+
+| us_access_tier | rule | races |
+|---|---|---|
+| `free_broadcast_abc` | season ≤ 2025 and free | 15 (5 per season 2023-25) |
+| `cable_espn` | season ≤ 2025 and not free (ESPN, ESPN2) | 55 |
+| `free_main_feed` | 2026, free and no altcast (Austria), or Las Vegas (round 21: fully free plus Tubi) | 2 |
+| `free_altcast_only` | 2026, Tubi altcast free but the main Apple TV feed needed a subscription (Miami, Austin) | 2 |
+| `paid_simulcast` | 2026, simulcast partner Netflix (Canada) | 1 |
+| `paywalled` | all other 2026 races (Apple TV subscription) | 18 |
+
+The tier is null for cancelled races (in `races.csv`). Race counts are held races, 2023-2026.
 
 ## data/processed/panel_daily.parquet
 
@@ -96,6 +122,9 @@ One row per **date × country × article_group**. Every group is present for eve
 | days_to_nearest_race | int | race_date − date for the closest non-cancelled race: **positive = race ahead**, negative = race passed; ties go to the upcoming race |
 | nearest_race_id | str | race_id of that race |
 | has_gap | bool | partial or older-method file that day, or (US) 2023-02-06 to 2023-09-19 |
+| is_reverse_treated | bool | country is India (D6) |
+| in_model_window | bool | false for India before 2024-01-01 |
+| us_access_tier | str | US access tier of `nearest_race_id` (see *US access tiers*); not specific to the weekend window |
 
 ## data/processed/pageviews/YYYY-MM.parquet
 
@@ -163,7 +192,7 @@ One row per article.
 | season | int, nullable | season pages and year race pages from Jolpica; null for manual rows |
 | round | int, nullable | year race pages from Jolpica |
 | source | str | `jolpica` or `manual` |
-| is_us_specific | bool | Cadillac, US Grand Prix pages (Miami, United States, Las Vegas) and American drivers |
+| is_us_specific | bool | Cadillac and Haas, US race pages (Miami, United States, Las Vegas), US circuit pages (Miami International Autodrome, Circuit of the Americas) and American drivers |
 | seasons_present | str | `;`-joined seasons in which Jolpica lists it; empty for manual-only rows |
 
 ## data/reference/races.csv
@@ -191,8 +220,10 @@ One row per race, **including cancelled races**.
 | us_free_to_watch | bool, nullable | from race_exceptions_manual.csv |
 | us_simulcast_partner | str, nullable | from race_exceptions_manual.csv |
 | us_tubi_altcast | bool, nullable | from race_exceptions_manual.csv |
+| us_access_tier | str, nullable | derived, see *US access tiers* |
 
-The last three are copied when `make races` runs.
+The three exception columns are copied when `make races` runs; `us_access_tier` is derived from them (null for
+cancelled races, see *US access tiers* under the race-weekend panel).
 
 ## data/reference/race_controls.csv
 
@@ -203,15 +234,21 @@ built.
 
 ## Manual files (data/reference/)
 
-Filled in by people; see [manual_file_examples.md](manual_file_examples.md). Every data row needs a
-`source_url`.
+**Source of truth: `data/reference/f1_manual_files.xlsx`** (DECISIONS D9). `make manual` (`src/import_manual.py`)
+writes the three CSVs below, keeping only these columns, dropping the review columns and the WEAK_SOURCE
+viewership rows (D8). **Never edit the CSVs by hand.** Every data row has a `source_url`. Row counts after
+import: viewership 53, treatment 28, exceptions 20.
 
 | file | columns |
 |---|---|
 | articles_manual.csv | `title` (Wikipedia title), `entity_type`, `notes` |
 | race_exceptions_manual.csv | key `season`, `round`; `us_free_to_watch`, `us_simulcast_partner`, `us_tubi_altcast`, `source_url`, `notes` |
 | treatment_manual.csv | key `country_code`, `season`; `broadcaster_primary`, `access_type`, `fta_races`, `f1tv_pro_available`, `source_url`, `notes` |
-| viewership_us_manual.csv | key `season`, `round`; `race_name`, `network`, `avg_viewers`, `peak_viewers` (whole numbers), `measurement`, `source_url`, `notes` |
+| viewership_us_manual.csv | key `season`, `round`; `race_name`, `network`, `avg_viewers` (race-only average audience when the source gives it, D1), `peak_viewers` (whole numbers), `measurement` (free text; model with `is_big_data_panel` instead), `source_url`, `notes` |
+
+Derived when loading (`common.load_viewership`, not a CSV column): **`is_big_data_panel`** (bool), true when
+`measurement` contains "Big Data" (case-insensitive). Nielsen changed its method in 2025 (D2): 5 races are true
+(2025 Azerbaijan, United States, Las Vegas, Qatar, Abu Dhabi). Show results with and without them or use a dummy.
 
 ## QA outputs (reports/qa/)
 

@@ -76,3 +76,13 @@ Where these conflict with SPEC.md or with the seeded list above, this section is
   `config.data_quality` (it is outside every race window), so QA lists it as a warning.
 - **Q. Baseline windows are often not quiet.** For 78 of 93 races, another race weekend falls inside days
   −14 to −8. Treat the `baseline` window with care or change `config.panel.baseline_window_days`.
+  **Resolved 2026-12-01:** the window is now days −5 to −3 (Tue–Thu of race week); QA finds 0 of 93 races with another
+  race weekend inside it.
+- **R. Proxy validation (2026-12-01) fails.** US `f1_total` weekend `views_norm` vs average US TV audience, races
+  2023-09-20 to 2025-12-31, N = 50: Pearson 0.348, Spearman 0.430 on log values (threshold 0.5) -> FAIL. Dropping the
+  five Nielsen Big Data races (N = 45) or the Italy 2024 CONFLICT row (N = 49) does not change it. ABC races only
+  (N = 12) pass (0.776 / 0.823); cable races only (N = 38) fail (0.345 / 0.438). See the QA report; the go/no-go
+  decision is the team's.
+- **S. Manual data** now comes from `data/reference/f1_manual_files.xlsx` through `make manual` (DECISIONS D8, D9):
+  three WEAK_SOURCE viewership rows are dropped, giving 53 / 28 / 20 rows. The race exceptions file lists only races
+  with an exception, so unlisted races get a blank `us_free_to_watch` (the tier treats blanks as not free).
