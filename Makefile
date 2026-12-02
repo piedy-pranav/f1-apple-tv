@@ -8,7 +8,7 @@ PV_ARGS = $(if $(DATES),--dates $(DATES)) $(if $(START),--start $(START)) $(if $
 # REFRESH=1 ignores cached API responses (use at the data freeze)
 API_ARGS = $(if $(REFRESH),--refresh)
 
-.PHONY: help setup articles races controls pageviews regression manual panel qa all
+.PHONY: help setup articles races controls pageviews regression manual panel qa proxy2 all
 
 help:  ## List the targets
 	@grep -E '^[a-z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-10s %s\n", $$1, $$2}'
@@ -41,6 +41,9 @@ panel: manual  ## Build the daily and race-weekend panels
 
 qa:  ## Write reports/qa/qa_report.md and plots
 	$(PYTHON) src/qa.py
+
+proxy2:  ## Proxy validation v2 and the 2026 decline diagnostic (reports/qa/proxy_v2*)
+	$(PYTHON) src/proxy_v2.py
 
 all:  ## Rebuild everything: (setup if needed,) articles, races, controls, pageviews, panel, qa
 	test -x .venv/bin/python || $(MAKE) setup
