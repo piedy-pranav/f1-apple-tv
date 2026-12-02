@@ -62,6 +62,7 @@ One row per **race × country × article_group × window**, for races that were 
 | post | bool | season == 2026 |
 | is_donor_core | bool | country is in `config.countries.core_donors`, except India (reverse-treated, so not a donor over a period that includes 2023) |
 | is_donor_auto | bool | non-treated country with `f1_total` views > 0 in at least 80% of race weekends dated 2023-09-20 to 2025-12-31; India excluded for the same reason |
+| is_donor_primary | bool | **primary comparison pool**: `is_donor_auto` and no driver from the country started a race in 2025 or 2026 (`home_drivers.csv`) and not India. 32 countries |
 | broadcaster_primary | str, nullable | main broadcaster that country and season (treatment_manual.csv) |
 | access_type | str, nullable | `free_to_air`, `pay_tv`, `pay_tv_plus_some_fta`, `subscription_streaming`, `subscription_streaming_exclusive` or `mixed` |
 | fta_races | int, nullable | number of free-to-air races |
@@ -124,7 +125,48 @@ One row per **date × country × article_group**. Every group is present for eve
 | has_gap | bool | partial or older-method file that day, or (US) 2023-02-06 to 2023-09-19 |
 | is_reverse_treated | bool | country is India (D6) |
 | in_model_window | bool | false for India before 2024-01-01 |
+| is_donor_primary | bool | country is in the primary comparison pool (see the race-weekend panel) |
 | us_access_tier | str | US access tier of `nearest_race_id` (see *US access tiers*); not specific to the weekend window |
+
+## data/processed/panel_race_outcomes.parquet
+
+One row per **country × race** for every held race 2023-2026 (`make modeling_inputs`, `src/build_modeling_inputs.py`). The
+modeling outcomes. Built like `src/proxy_v2.py`: pages join on `page_id`, **D0** = UTC `race_date`, **D1** = the day after,
+and `_norm` = views per 1M en.wikipedia views of that country over the same days. 0 means below the release threshold;
+null means no data. **Always filter `has_gap == False` and `in_model_window == True`.**
+
+| column | type | description |
+|---|---|---|
+| race_id, season, round, circuit_id, race_date, country_code | | keys; `circuit_id` is Jolpica's |
+| O3_raw, O3_norm | float | **primary outcome**: that year's race article (`race_year`) + the main Formula One article (Q1968), D0 + D1. Null if the race has no race article, or the country has no data on D0 or D1 |
+| O2_norm | float | the race article only, D0 + D1 |
+| f1_total_raw, f1_total_norm | Int64, float | all F1 groups, Fri-Mon (race_date −2 to +1); identical to the race-weekend panel |
+| casual_norm, core_norm, control_sport_norm, control_motorsport_norm | float | `views_norm` of that article group, Fri-Mon |
+| has_gap | bool | as in the race-weekend panel (Fri-Mon window, a superset of D0 + D1) |
+| in_model_window, is_reverse_treated, is_treated, post | bool | as in the race-weekend panel |
+| is_donor_auto, is_donor_core, is_donor_primary | bool | comparison-country flags (country level) |
+| us_access_tier | str | US access tier of the race (same on every country's row) |
+| is_big_data_panel | boolean | race-level: the US audience was measured with Nielsen Big Data + Panel (D2). True/False only for races with a viewership row; null otherwise |
+| is_us_race | bool | race held in the US (Miami, Austin, Las Vegas) |
+| is_sprint_weekend | bool | sprint weekend |
+| us_start_et | str | race start in US Eastern time, with offset |
+
+Check built in: for the US and the proxy-v2 races (2023-09-20 to 2025), `O3_norm` equals the proxy-v2 value (max absolute
+difference 0).
+
+## data/processed/race_pairs_us.csv
+
+One row per circuit that hosted a race in both seasons of a pair. `2026v2025` is the main comparison and `2025v2024` the
+placebo. Pairs match on `circuit_id`; Madrid 2026 and Sepang 2026 have no pair.
+
+| column | type | description |
+|---|---|---|
+| pair | str | `2026v2025` or `2025v2024` |
+| circuit_id | str | circuit shared by both races |
+| race_name_new, race_id_new, race_id_old | str | the later race (name, id) and the earlier race (id) |
+| us_access_tier_old, us_access_tier_new | str | US access tier of each |
+| transition | str | `<old>_to_<new>`: old is `abc` or `cable`; new is `paywall`, `paid_simulcast`, `free_altcast`, `free_main`, `abc` or `cable` |
+| has_gap_any | bool | either race has a US gap (`has_gap`) |
 
 ## data/processed/pageviews/YYYY-MM.parquet
 
@@ -232,6 +274,20 @@ One row per held (not cancelled) race. Columns `race_id`, `winner_driver_id`, `w
 `is_season_finale` are defined as in the race-weekend panel above. The optional safety-car count is not
 built.
 
+## data/reference/home_drivers.csv
+
+Countries with a driver in each season (`src/build_home_drivers.py`, from Jolpica). A driver counts for a season if they
+started at least one race that season (reserve drivers who never raced are excluded). Nationality is mapped to an ISO-2
+code with an explicit table in the script; an unmapped nationality stops the build. 2026 covers rounds already run.
+
+| column | type | description |
+|---|---|---|
+| country_code | str | two-letter code of the drivers' nationality |
+| season | int | 2023-2026 |
+| n_drivers | int | drivers of that nationality who started a race |
+| driver_ids | str | `;`-joined Jolpica driver ids |
+| has_home_driver | bool | always true: a country-season not listed has no home driver |
+
 ## Manual files (data/reference/)
 
 **Source of truth: `data/reference/f1_manual_files.xlsx`** (DECISIONS D9). `make manual` (`src/import_manual.py`)
@@ -255,7 +311,8 @@ Derived when loading (`common.load_viewership`, not a CSV column): **`is_big_dat
 | file | columns / contents |
 |---|---|
 | qa_report.md, *.png | check summary, tables and plots |
-| donor_eligibility.csv | `country_code`, `country`, `n_pre_weekends` (race weekends in the pre-period), `n_weekends_with_views` (with `f1_total` views > 0), `coverage` (ratio), `is_treated`, `is_donor_core`, `is_donor_auto` |
+| donor_eligibility.csv | `country_code`, `country`, `n_pre_weekends` (race weekends in the pre-period), `n_weekends_with_views` (with `f1_total` views > 0), `coverage` (ratio), `is_treated`, `is_donor_core`, `is_donor_auto`, `has_home_driver_2025`, `has_home_driver_2026`, `is_donor_primary` |
+| donor_primary.csv | every `is_donor_auto` country (46) with `country_code`, `country`, `coverage`, `has_home_driver_2025`, `has_home_driver_2026`, `is_donor_primary` |
 | unresolved_titles.csv | `input_title`, `entity_type`, `source`, `season`, `round`, `reason` (`no_url_in_jolpica`, `url_not_en_wikipedia`, `page_missing`, `redirect_to_section`), `detail` (redirect target), `ref` (originating record) |
 | title_redirects.csv | accepted redirects: `input_title`, `resolved_title`, `section`, `entity_type`, `ref` |
 | article_type_conflicts.csv | pages reached by several entity types: `title`, `kept_entity_type`, `all_entity_types`, `refs` |

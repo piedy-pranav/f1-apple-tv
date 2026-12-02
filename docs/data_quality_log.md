@@ -86,3 +86,12 @@ Where these conflict with SPEC.md or with the seeded list above, this section is
 - **S. Manual data** now comes from `data/reference/f1_manual_files.xlsx` through `make manual` (DECISIONS D8, D9):
   three WEAK_SOURCE viewership rows are dropped, giving 53 / 28 / 20 rows. The race exceptions file lists only races
   with an exception, so unlisted races get a blank `us_free_to_watch` (the tier treats blanks as not free).
+- **T. Modeling inputs (2026-12-01).** D8 now also excludes Italy 2024 (52 viewership rows); proxy v2 N = 51, coefficient
+  0.455, p < 0.001, dR2 0.090 (PASS). `home_drivers.csv`: 14 countries with a home driver in 2025, 16 in 2026.
+  `is_donor_primary`: 32 of 46 auto donors (14 dropped: AR, AU, BR, CA, DE, ES, FI, FR, GB, IT, JP, MX, NZ, TH).
+  `panel_race_outcomes.parquet`: 22,692 rows (93 races x 244 countries); US O3 matches proxy v2 exactly.
+  `race_pairs_us.csv`: 2026v2025 21 pairs (cable_to_paywall 14, abc_to_paywall 2, abc_to_free_altcast 2,
+  cable_to_free_main 2, abc_to_paid_simulcast 1), 3 of them with a US gap (Brazil, Qatar, Abu Dhabi: file not yet
+  published or empty); 2025v2024 24 pairs (cable_to_cable 19, abc_to_abc 5). The 2026 pairs for Brazil, Qatar and
+  Abu Dhabi will change at the data freeze.
+
