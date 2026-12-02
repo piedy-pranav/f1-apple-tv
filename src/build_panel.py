@@ -26,8 +26,8 @@ TREATMENT_COLUMNS = ["broadcaster_primary", "access_type", "fta_races", "f1tv_pr
                      "treatment_source_url", "treatment_notes"]
 DAILY_COLUMNS = [
     "date", "country_code", "article_group", "views", "n_articles", "views_en_total", "views_norm",
-    "is_treated", "is_reverse_treated", "in_model_window", "season", "days_to_nearest_race",
-    "nearest_race_id", "us_access_tier", "has_gap",
+    "is_treated", "is_reverse_treated", "in_model_window", "season",
+    "days_to_nearest_race", "nearest_race_id", "us_access_tier", "has_gap",
 ]
 SIZE_LIMIT_MB = 50
 
@@ -191,6 +191,18 @@ def donor_eligibility(cfg, panel, races, totals) -> pd.DataFrame:
     for code, model_start in cfg["countries"].get("model_start", {}).items():
         if start < date.fromisoformat(model_start):
             table.loc[table["country_code"] == code, ["is_donor_core", "is_donor_auto"]] = False
+    return add_primary(cfg, table)
+
+
+def add_primary(cfg, table: pd.DataFrame) -> pd.DataFrame:
+    """is_donor_primary = auto donor with no home driver in 2025 and 2026, and not India (docs/DATA_PREP_TASK.md 2)."""
+    home = pd.read_csv(REFERENCE / "home_drivers.csv", keep_default_na=False, na_values=[""])
+    for season in (2025, 2026):
+        codes = set(home.loc[(home["season"] == season) & home["has_home_driver"].astype(bool), "country_code"])
+        table[f"has_home_driver_{season}"] = table["country_code"].isin(codes)
+    table["is_donor_primary"] = (table["is_donor_auto"] & ~table["has_home_driver_2025"]
+                                 & ~table["has_home_driver_2026"]
+                                 & ~table["country_code"].isin(cfg["countries"].get("reverse_treated", [])))
     return table.sort_values(["coverage", "country_code"], ascending=[False, True], ignore_index=True)
 
 
@@ -239,6 +251,9 @@ def main() -> None:
     daily = build_daily(cfg, pageviews, articles, totals, races)
     panel = build_race_panel(cfg, daily, races, ok_days)
     eligibility = donor_eligibility(cfg, panel, races, totals)
+    daily["is_donor_primary"] = daily["country_code"].isin(
+        eligibility.loc[eligibility["is_donor_primary"], "country_code"])
+    daily.insert(daily.columns.get_loc("in_model_window") + 1, "is_donor_primary", daily.pop("is_donor_primary"))
 
     attributes = race_attributes(races)
     panel = panel.merge(attributes, on="race_id", how="left", validate="m:1")
@@ -247,6 +262,8 @@ def main() -> None:
         eligibility.loc[eligibility["is_donor_core"], "country_code"])
     panel["is_donor_auto"] = panel["country_code"].isin(
         eligibility.loc[eligibility["is_donor_auto"], "country_code"])
+    panel["is_donor_primary"] = panel["country_code"].isin(
+        eligibility.loc[eligibility["is_donor_primary"], "country_code"])
     panel = panel.merge(treatment.astype({"season": "int64"}), on=["country_code", "season"],
                         how="left", validate="m:1")
 
@@ -256,7 +273,7 @@ def main() -> None:
         "race_id", "season", "round", "country_code", "article_group", "window", "views_sum",
         "views_en_total_sum", "views_norm", "n_days_expected", "n_days_observed", "has_gap",
         "is_treated", "is_reverse_treated", "in_model_window", "us_access_tier", "post",
-        "is_donor_core", "is_donor_auto", *TREATMENT_COLUMNS,
+        "is_donor_core", "is_donor_auto", "is_donor_primary", *TREATMENT_COLUMNS,
     ]
     panel = panel[first + [c for c in panel.columns if c not in first]]
     panel = panel.sort_values(["season", "round", "country_code", "article_group", "window"],
@@ -266,6 +283,10 @@ def main() -> None:
     write_parquet(panel, "panel_race_weekend.parquet")
     QA.mkdir(parents=True, exist_ok=True)
     eligibility.to_csv(QA / "donor_eligibility.csv", index=False)
+    auto = eligibility[eligibility["is_donor_auto"]]
+    auto[["country_code", "country", "coverage", "has_home_driver_2025", "has_home_driver_2026",
+          "is_donor_primary"]].to_csv(QA / "donor_primary.csv", index=False)
+    log.info("is_donor_primary: %d of %d auto donors", eligibility["is_donor_primary"].sum(), len(auto))
     log.info("Donors: %d countries pass the %.0f%% coverage rule", eligibility["is_donor_auto"].sum(),
              100 * cfg["countries"]["auto_donor_min_coverage"])
 

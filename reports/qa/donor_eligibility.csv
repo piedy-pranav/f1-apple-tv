@@ -1,245 +1,245 @@
-country_code,country,n_pre_weekends,n_weekends_with_views,coverage,is_treated,is_donor_core,is_donor_auto
-AR,Argentina,55,55,1.0,False,False,True
-AT,Austria,55,55,1.0,False,False,True
-AU,Australia,55,55,1.0,False,True,True
-BE,Belgium,55,55,1.0,False,False,True
-BG,Bulgaria,55,55,1.0,False,False,True
-BR,Brazil,55,55,1.0,False,False,True
-CA,Canada,55,55,1.0,False,True,True
-CH,Switzerland,55,55,1.0,False,False,True
-DE,Germany,55,55,1.0,False,False,True
-DK,Denmark,55,55,1.0,False,False,True
-EE,Estonia,55,55,1.0,False,False,True
-ES,Spain,55,55,1.0,False,False,True
-FI,Finland,55,55,1.0,False,False,True
-FR,France,55,55,1.0,False,False,True
-GB,United Kingdom,55,55,1.0,False,True,True
-GR,Greece,55,55,1.0,False,False,True
-HR,Croatia,55,55,1.0,False,False,True
-HU,Hungary,55,55,1.0,False,False,True
-ID,Indonesia,55,55,1.0,False,False,True
-IE,Ireland,55,55,1.0,False,True,True
-IN,India,55,55,1.0,False,False,False
-IT,Italy,55,55,1.0,False,False,True
-JP,Japan,55,55,1.0,False,False,True
-MX,Mexico,55,55,1.0,False,False,True
-MY,Malaysia,55,55,1.0,False,False,True
-NO,Norway,55,55,1.0,False,False,True
-NZ,New Zealand,55,55,1.0,False,True,True
-PH,Philippines,55,55,1.0,False,False,True
-PL,Poland,55,55,1.0,False,False,True
-PT,Portugal,55,55,1.0,False,False,True
-RO,Romania,55,55,1.0,False,False,True
-RS,Serbia,55,55,1.0,False,False,True
-SE,Sweden,55,55,1.0,False,False,True
-SG,Singapore,55,55,1.0,False,False,True
-SK,Slovakia,55,55,1.0,False,False,True
-TW,Taiwan,55,55,1.0,False,False,True
-US,United States,55,55,1.0,True,False,False
-ZA,South Africa,55,55,1.0,False,False,True
-LT,Lithuania,55,54,0.9818181818181818,False,False,True
-SI,Slovenia,55,54,0.9818181818181818,False,False,True
-UA,Ukraine,55,54,0.9818181818181818,False,False,True
-LV,Latvia,55,53,0.9636363636363636,False,False,True
-KR,South Korea,55,52,0.9454545454545454,False,False,True
-CO,Colombia,55,51,0.9272727272727272,False,False,True
-IL,Israel,55,50,0.9090909090909091,False,False,True
-BA,Bosnia and Herzegovina,55,49,0.8909090909090909,False,False,True
-TH,Thailand,55,48,0.8727272727272727,False,False,True
-CL,Chile,55,47,0.8545454545454545,False,False,True
-GE,Georgia,55,39,0.7090909090909091,False,False,False
-MK,North Macedonia,55,37,0.6727272727272727,False,False,False
-MT,Malta,55,30,0.5454545454545454,False,False,False
-NG,Nigeria,55,28,0.509090909090909,False,False,False
-KE,Kenya,55,25,0.45454545454545453,False,False,False
-LK,Sri Lanka,55,25,0.45454545454545453,False,False,False
-PE,Peru,55,23,0.41818181818181815,False,False,False
-AL,Albania,55,20,0.36363636363636365,False,False,False
-CY,Cyprus,55,20,0.36363636363636365,False,False,False
-PR,Puerto Rico,55,17,0.3090909090909091,False,False,False
-QA,Qatar,55,16,0.2909090909090909,False,False,False
-HK,Hong Kong,55,14,0.2545454545454545,False,False,False
-NP,Nepal,55,14,0.2545454545454545,False,False,False
-RU,Russia,55,13,0.23636363636363636,False,False,False
-IS,Iceland,55,12,0.21818181818181817,False,False,False
-LU,Luxembourg,55,12,0.21818181818181817,False,False,False
-MA,Morocco,55,12,0.21818181818181817,False,False,False
-AE,United Arab Emirates,55,11,0.2,False,False,False
-CR,Costa Rica,55,8,0.14545454545454545,False,False,False
-DO,Dominican Republic,55,8,0.14545454545454545,False,False,False
-LB,Lebanon,55,7,0.12727272727272726,False,False,False
-NL,Netherlands,55,7,0.12727272727272726,False,False,False
-JE,Jersey,55,6,0.10909090909090909,False,False,False
-DZ,Algeria,55,5,0.09090909090909091,False,False,False
-TT,Trinidad and Tobago,55,5,0.09090909090909091,False,False,False
-PA,Panama,55,4,0.07272727272727272,False,False,False
-PK,Pakistan,55,4,0.07272727272727272,False,False,False
-UY,Uruguay,55,4,0.07272727272727272,False,False,False
-EC,Ecuador,55,3,0.05454545454545454,False,False,False
-GG,Guernsey,55,3,0.05454545454545454,False,False,False
-GH,Ghana,55,3,0.05454545454545454,False,False,False
-KH,Cambodia,55,3,0.05454545454545454,False,False,False
-ME,Montenegro,55,3,0.05454545454545454,False,False,False
-MU,Mauritius,55,3,0.05454545454545454,False,False,False
-BD,Bangladesh,55,2,0.03636363636363636,False,False,False
-BN,Brunei,55,2,0.03636363636363636,False,False,False
-CZ,Czech Republic,55,2,0.03636363636363636,False,False,False
-GT,Guatemala,55,2,0.03636363636363636,False,False,False
-IM,Isle of Man,55,2,0.03636363636363636,False,False,False
-TN,Tunisia,55,2,0.03636363636363636,False,False,False
-UG,Uganda,55,2,0.03636363636363636,False,False,False
-XK,Kosovo,55,2,0.03636363636363636,False,False,False
-ZW,Zimbabwe,55,2,0.03636363636363636,False,False,False
-BB,Barbados,55,1,0.01818181818181818,False,False,False
-FJ,Fiji,55,1,0.01818181818181818,False,False,False
-GI,Gibraltar,55,1,0.01818181818181818,False,False,False
-GN,Guinea,55,1,0.01818181818181818,False,False,False
-JO,Jordan,55,1,0.01818181818181818,False,False,False
-MC,Monaco,55,1,0.01818181818181818,False,False,False
-NA,Namibia,55,1,0.01818181818181818,False,False,False
-ZM,Zambia,55,1,0.01818181818181818,False,False,False
---,unknown,55,0,0.0,False,False,False
-AD,Andorra,55,0,0.0,False,False,False
-AF,Afghanistan,55,0,0.0,False,False,False
-AG,Antigua and Barbuda,55,0,0.0,False,False,False
-AI,Anguilla,55,0,0.0,False,False,False
-AM,Armenia,55,0,0.0,False,False,False
-AO,Angola,55,0,0.0,False,False,False
-AQ,Antarctica,55,0,0.0,False,False,False
-AS,American Samoa,55,0,0.0,False,False,False
-AW,Aruba,55,0,0.0,False,False,False
-AX,Åland,55,0,0.0,False,False,False
-AZ,Azerbaijan,55,0,0.0,False,False,False
-BF,Burkina Faso,55,0,0.0,False,False,False
-BH,Bahrain,55,0,0.0,False,False,False
-BI,Burundi,55,0,0.0,False,False,False
-BJ,Benin,55,0,0.0,False,False,False
-BL,Saint Barthélemy,55,0,0.0,False,False,False
-BM,Bermuda,55,0,0.0,False,False,False
-BO,Bolivia,55,0,0.0,False,False,False
-BQ,"Bonaire, Sint Eustatius, and Saba",55,0,0.0,False,False,False
-BS,Bahamas,55,0,0.0,False,False,False
-BT,Bhutan,55,0,0.0,False,False,False
-BV,Bouvet Island,55,0,0.0,False,False,False
-BW,Botswana,55,0,0.0,False,False,False
-BY,Belarus,55,0,0.0,False,False,False
-BZ,Belize,55,0,0.0,False,False,False
-CC,Cocos (Keeling) Islands,55,0,0.0,False,False,False
-CD,Democratic Republic of the Congo,55,0,0.0,False,False,False
-CF,Central African Republic,55,0,0.0,False,False,False
-CG,Republic of the Congo,55,0,0.0,False,False,False
-CI,Ivory Coast,55,0,0.0,False,False,False
-CK,Cook Islands,55,0,0.0,False,False,False
-CM,Cameroon,55,0,0.0,False,False,False
-CV,Cape Verde,55,0,0.0,False,False,False
-CW,Curaçao,55,0,0.0,False,False,False
-CX,Christmas Island,55,0,0.0,False,False,False
-DJ,Djibouti,55,0,0.0,False,False,False
-DM,Dominica,55,0,0.0,False,False,False
-EG,Egypt,55,0,0.0,False,False,False
-EH,Western Sahara,55,0,0.0,False,False,False
-ER,Eritrea,55,0,0.0,False,False,False
-ET,Ethiopia,55,0,0.0,False,False,False
-FK,Falkland Islands,55,0,0.0,False,False,False
-FM,Federated States of Micronesia,55,0,0.0,False,False,False
-FO,Faroe Islands,55,0,0.0,False,False,False
-GA,Gabon,55,0,0.0,False,False,False
-GD,Grenada,55,0,0.0,False,False,False
-GF,French Guiana,55,0,0.0,False,False,False
-GL,Greenland,55,0,0.0,False,False,False
-GM,Gambia,55,0,0.0,False,False,False
-GP,Guadeloupe,55,0,0.0,False,False,False
-GQ,Equatorial Guinea,55,0,0.0,False,False,False
-GS,South Georgia and the South Sandwich Islands,55,0,0.0,False,False,False
-GU,Guam,55,0,0.0,False,False,False
-GW,Guinea-Bissau,55,0,0.0,False,False,False
-GY,Guyana,55,0,0.0,False,False,False
-HM,Heard Island and McDonald Islands,55,0,0.0,False,False,False
-HN,Honduras,55,0,0.0,False,False,False
-HT,Haiti,55,0,0.0,False,False,False
-IO,British Indian Ocean Territory,55,0,0.0,False,False,False
-IQ,Iraq,55,0,0.0,False,False,False
-JM,Jamaica,55,0,0.0,False,False,False
-KG,Kyrgyzstan,55,0,0.0,False,False,False
-KI,Kiribati,55,0,0.0,False,False,False
-KM,Comoros,55,0,0.0,False,False,False
-KN,Saint Kitts and Nevis,55,0,0.0,False,False,False
-KW,Kuwait,55,0,0.0,False,False,False
-KY,Cayman Islands,55,0,0.0,False,False,False
-KZ,Kazakhstan,55,0,0.0,False,False,False
-LA,Laos,55,0,0.0,False,False,False
-LC,Saint Lucia,55,0,0.0,False,False,False
-LI,Liechtenstein,55,0,0.0,False,False,False
-LR,Liberia,55,0,0.0,False,False,False
-LS,Lesotho,55,0,0.0,False,False,False
-LY,Libya,55,0,0.0,False,False,False
-MD,Moldova,55,0,0.0,False,False,False
-MF,Saint Martin,55,0,0.0,False,False,False
-MG,Madagascar,55,0,0.0,False,False,False
-MH,Marshall Islands,55,0,0.0,False,False,False
-ML,Mali,55,0,0.0,False,False,False
-MN,Mongolia,55,0,0.0,False,False,False
-MO,Macau,55,0,0.0,False,False,False
-MP,Northern Mariana Islands,55,0,0.0,False,False,False
-MQ,Martinique,55,0,0.0,False,False,False
-MR,Mauritania,55,0,0.0,False,False,False
-MS,Montserrat,55,0,0.0,False,False,False
-MV,Maldives,55,0,0.0,False,False,False
-MW,Malawi,55,0,0.0,False,False,False
-MZ,Mozambique,55,0,0.0,False,False,False
-NC,New Caledonia,55,0,0.0,False,False,False
-NE,Niger,55,0,0.0,False,False,False
-NF,Norfolk Island,55,0,0.0,False,False,False
-NI,Nicaragua,55,0,0.0,False,False,False
-NR,Nauru,55,0,0.0,False,False,False
-NU,Niue,55,0,0.0,False,False,False
-OM,Oman,55,0,0.0,False,False,False
-PF,French Polynesia,55,0,0.0,False,False,False
-PG,Papua New Guinea,55,0,0.0,False,False,False
-PM,Saint Pierre and Miquelon,55,0,0.0,False,False,False
-PN,Pitcairn Islands,55,0,0.0,False,False,False
-PS,Palestine,55,0,0.0,False,False,False
-PW,Palau,55,0,0.0,False,False,False
-PY,Paraguay,55,0,0.0,False,False,False
-RE,Réunion,55,0,0.0,False,False,False
-RW,Rwanda,55,0,0.0,False,False,False
-SA,Saudi Arabia,55,0,0.0,False,False,False
-SB,Solomon Islands,55,0,0.0,False,False,False
-SC,Seychelles,55,0,0.0,False,False,False
-SD,Sudan,55,0,0.0,False,False,False
-SH,"Saint Helena, Ascension, and Tristan da Cunha",55,0,0.0,False,False,False
-SJ,Svalbard and Jan Mayen,55,0,0.0,False,False,False
-SL,Sierra Leone,55,0,0.0,False,False,False
-SM,San Marino,55,0,0.0,False,False,False
-SN,Senegal,55,0,0.0,False,False,False
-SO,Somalia,55,0,0.0,False,False,False
-SR,Suriname,55,0,0.0,False,False,False
-SS,South Sudan,55,0,0.0,False,False,False
-ST,São Tomé and Príncipe,55,0,0.0,False,False,False
-SV,El Salvador,55,0,0.0,False,False,False
-SX,Sint Maarten,55,0,0.0,False,False,False
-SZ,Eswatini,55,0,0.0,False,False,False
-TC,Turks and Caicos Islands,55,0,0.0,False,False,False
-TD,Chad,55,0,0.0,False,False,False
-TF,French Southern and Antarctic Lands,55,0,0.0,False,False,False
-TG,Togo,55,0,0.0,False,False,False
-TJ,Tajikistan,55,0,0.0,False,False,False
-TK,Tokelau,55,0,0.0,False,False,False
-TL,East Timor,55,0,0.0,False,False,False
-TM,Turkmenistan,55,0,0.0,False,False,False
-TO,Tonga,55,0,0.0,False,False,False
-TR,Turkey,55,0,0.0,False,False,False
-TV,Tuvalu,55,0,0.0,False,False,False
-TZ,Tanzania,55,0,0.0,False,False,False
-UM,United States Minor Outlying Islands,55,0,0.0,False,False,False
-UZ,Uzbekistan,55,0,0.0,False,False,False
-VA,Vatican City,55,0,0.0,False,False,False
-VC,Saint Vincent and the Grenadines,55,0,0.0,False,False,False
-VE,Venezuela,55,0,0.0,False,False,False
-VG,British Virgin Islands,55,0,0.0,False,False,False
-VI,United States Virgin Islands,55,0,0.0,False,False,False
-VU,Vanuatu,55,0,0.0,False,False,False
-WF,Wallis and Futuna,55,0,0.0,False,False,False
-WS,Samoa,55,0,0.0,False,False,False
-YE,Yemen,55,0,0.0,False,False,False
-YT,Mayotte,55,0,0.0,False,False,False
+country_code,country,n_pre_weekends,n_weekends_with_views,coverage,is_treated,is_donor_core,is_donor_auto,has_home_driver_2025,has_home_driver_2026,is_donor_primary
+AR,Argentina,55,55,1.0,False,False,True,True,True,False
+AT,Austria,55,55,1.0,False,False,True,False,False,True
+AU,Australia,55,55,1.0,False,True,True,True,True,False
+BE,Belgium,55,55,1.0,False,False,True,False,False,True
+BG,Bulgaria,55,55,1.0,False,False,True,False,False,True
+BR,Brazil,55,55,1.0,False,False,True,True,True,False
+CA,Canada,55,55,1.0,False,True,True,True,True,False
+CH,Switzerland,55,55,1.0,False,False,True,False,False,True
+DE,Germany,55,55,1.0,False,False,True,True,True,False
+DK,Denmark,55,55,1.0,False,False,True,False,False,True
+EE,Estonia,55,55,1.0,False,False,True,False,False,True
+ES,Spain,55,55,1.0,False,False,True,True,True,False
+FI,Finland,55,55,1.0,False,False,True,False,True,False
+FR,France,55,55,1.0,False,False,True,True,True,False
+GB,United Kingdom,55,55,1.0,False,True,True,True,True,False
+GR,Greece,55,55,1.0,False,False,True,False,False,True
+HR,Croatia,55,55,1.0,False,False,True,False,False,True
+HU,Hungary,55,55,1.0,False,False,True,False,False,True
+ID,Indonesia,55,55,1.0,False,False,True,False,False,True
+IE,Ireland,55,55,1.0,False,True,True,False,False,True
+IN,India,55,55,1.0,False,False,False,False,False,False
+IT,Italy,55,55,1.0,False,False,True,True,True,False
+JP,Japan,55,55,1.0,False,False,True,True,True,False
+MX,Mexico,55,55,1.0,False,False,True,False,True,False
+MY,Malaysia,55,55,1.0,False,False,True,False,False,True
+NO,Norway,55,55,1.0,False,False,True,False,False,True
+NZ,New Zealand,55,55,1.0,False,True,True,True,True,False
+PH,Philippines,55,55,1.0,False,False,True,False,False,True
+PL,Poland,55,55,1.0,False,False,True,False,False,True
+PT,Portugal,55,55,1.0,False,False,True,False,False,True
+RO,Romania,55,55,1.0,False,False,True,False,False,True
+RS,Serbia,55,55,1.0,False,False,True,False,False,True
+SE,Sweden,55,55,1.0,False,False,True,False,False,True
+SG,Singapore,55,55,1.0,False,False,True,False,False,True
+SK,Slovakia,55,55,1.0,False,False,True,False,False,True
+TW,Taiwan,55,55,1.0,False,False,True,False,False,True
+US,United States,55,55,1.0,True,False,False,False,False,False
+ZA,South Africa,55,55,1.0,False,False,True,False,False,True
+LT,Lithuania,55,54,0.9818181818181818,False,False,True,False,False,True
+SI,Slovenia,55,54,0.9818181818181818,False,False,True,False,False,True
+UA,Ukraine,55,54,0.9818181818181818,False,False,True,False,False,True
+LV,Latvia,55,53,0.9636363636363636,False,False,True,False,False,True
+KR,South Korea,55,52,0.9454545454545454,False,False,True,False,False,True
+CO,Colombia,55,51,0.9272727272727272,False,False,True,False,False,True
+IL,Israel,55,50,0.9090909090909091,False,False,True,False,False,True
+BA,Bosnia and Herzegovina,55,49,0.8909090909090909,False,False,True,False,False,True
+TH,Thailand,55,48,0.8727272727272727,False,False,True,True,True,False
+CL,Chile,55,47,0.8545454545454545,False,False,True,False,False,True
+GE,Georgia,55,39,0.7090909090909091,False,False,False,False,False,False
+MK,North Macedonia,55,37,0.6727272727272727,False,False,False,False,False,False
+MT,Malta,55,30,0.5454545454545454,False,False,False,False,False,False
+NG,Nigeria,55,28,0.509090909090909,False,False,False,False,False,False
+KE,Kenya,55,25,0.45454545454545453,False,False,False,False,False,False
+LK,Sri Lanka,55,25,0.45454545454545453,False,False,False,False,False,False
+PE,Peru,55,23,0.41818181818181815,False,False,False,False,False,False
+AL,Albania,55,20,0.36363636363636365,False,False,False,False,False,False
+CY,Cyprus,55,20,0.36363636363636365,False,False,False,False,False,False
+PR,Puerto Rico,55,17,0.3090909090909091,False,False,False,False,False,False
+QA,Qatar,55,16,0.2909090909090909,False,False,False,False,False,False
+HK,Hong Kong,55,14,0.2545454545454545,False,False,False,False,False,False
+NP,Nepal,55,14,0.2545454545454545,False,False,False,False,False,False
+RU,Russia,55,13,0.23636363636363636,False,False,False,False,False,False
+IS,Iceland,55,12,0.21818181818181817,False,False,False,False,False,False
+LU,Luxembourg,55,12,0.21818181818181817,False,False,False,False,False,False
+MA,Morocco,55,12,0.21818181818181817,False,False,False,False,False,False
+AE,United Arab Emirates,55,11,0.2,False,False,False,False,False,False
+CR,Costa Rica,55,8,0.14545454545454545,False,False,False,False,False,False
+DO,Dominican Republic,55,8,0.14545454545454545,False,False,False,False,False,False
+LB,Lebanon,55,7,0.12727272727272726,False,False,False,False,False,False
+NL,Netherlands,55,7,0.12727272727272726,False,False,False,True,True,False
+JE,Jersey,55,6,0.10909090909090909,False,False,False,False,False,False
+DZ,Algeria,55,5,0.09090909090909091,False,False,False,False,False,False
+TT,Trinidad and Tobago,55,5,0.09090909090909091,False,False,False,False,False,False
+PA,Panama,55,4,0.07272727272727272,False,False,False,False,False,False
+PK,Pakistan,55,4,0.07272727272727272,False,False,False,False,False,False
+UY,Uruguay,55,4,0.07272727272727272,False,False,False,False,False,False
+EC,Ecuador,55,3,0.05454545454545454,False,False,False,False,False,False
+GG,Guernsey,55,3,0.05454545454545454,False,False,False,False,False,False
+GH,Ghana,55,3,0.05454545454545454,False,False,False,False,False,False
+KH,Cambodia,55,3,0.05454545454545454,False,False,False,False,False,False
+ME,Montenegro,55,3,0.05454545454545454,False,False,False,False,False,False
+MU,Mauritius,55,3,0.05454545454545454,False,False,False,False,False,False
+BD,Bangladesh,55,2,0.03636363636363636,False,False,False,False,False,False
+BN,Brunei,55,2,0.03636363636363636,False,False,False,False,False,False
+CZ,Czech Republic,55,2,0.03636363636363636,False,False,False,False,False,False
+GT,Guatemala,55,2,0.03636363636363636,False,False,False,False,False,False
+IM,Isle of Man,55,2,0.03636363636363636,False,False,False,False,False,False
+TN,Tunisia,55,2,0.03636363636363636,False,False,False,False,False,False
+UG,Uganda,55,2,0.03636363636363636,False,False,False,False,False,False
+XK,Kosovo,55,2,0.03636363636363636,False,False,False,False,False,False
+ZW,Zimbabwe,55,2,0.03636363636363636,False,False,False,False,False,False
+BB,Barbados,55,1,0.01818181818181818,False,False,False,False,False,False
+FJ,Fiji,55,1,0.01818181818181818,False,False,False,False,False,False
+GI,Gibraltar,55,1,0.01818181818181818,False,False,False,False,False,False
+GN,Guinea,55,1,0.01818181818181818,False,False,False,False,False,False
+JO,Jordan,55,1,0.01818181818181818,False,False,False,False,False,False
+MC,Monaco,55,1,0.01818181818181818,False,False,False,True,True,False
+NA,Namibia,55,1,0.01818181818181818,False,False,False,False,False,False
+ZM,Zambia,55,1,0.01818181818181818,False,False,False,False,False,False
+--,unknown,55,0,0.0,False,False,False,False,False,False
+AD,Andorra,55,0,0.0,False,False,False,False,False,False
+AF,Afghanistan,55,0,0.0,False,False,False,False,False,False
+AG,Antigua and Barbuda,55,0,0.0,False,False,False,False,False,False
+AI,Anguilla,55,0,0.0,False,False,False,False,False,False
+AM,Armenia,55,0,0.0,False,False,False,False,False,False
+AO,Angola,55,0,0.0,False,False,False,False,False,False
+AQ,Antarctica,55,0,0.0,False,False,False,False,False,False
+AS,American Samoa,55,0,0.0,False,False,False,False,False,False
+AW,Aruba,55,0,0.0,False,False,False,False,False,False
+AX,Åland,55,0,0.0,False,False,False,False,False,False
+AZ,Azerbaijan,55,0,0.0,False,False,False,False,False,False
+BF,Burkina Faso,55,0,0.0,False,False,False,False,False,False
+BH,Bahrain,55,0,0.0,False,False,False,False,False,False
+BI,Burundi,55,0,0.0,False,False,False,False,False,False
+BJ,Benin,55,0,0.0,False,False,False,False,False,False
+BL,Saint Barthélemy,55,0,0.0,False,False,False,False,False,False
+BM,Bermuda,55,0,0.0,False,False,False,False,False,False
+BO,Bolivia,55,0,0.0,False,False,False,False,False,False
+BQ,"Bonaire, Sint Eustatius, and Saba",55,0,0.0,False,False,False,False,False,False
+BS,Bahamas,55,0,0.0,False,False,False,False,False,False
+BT,Bhutan,55,0,0.0,False,False,False,False,False,False
+BV,Bouvet Island,55,0,0.0,False,False,False,False,False,False
+BW,Botswana,55,0,0.0,False,False,False,False,False,False
+BY,Belarus,55,0,0.0,False,False,False,False,False,False
+BZ,Belize,55,0,0.0,False,False,False,False,False,False
+CC,Cocos (Keeling) Islands,55,0,0.0,False,False,False,False,False,False
+CD,Democratic Republic of the Congo,55,0,0.0,False,False,False,False,False,False
+CF,Central African Republic,55,0,0.0,False,False,False,False,False,False
+CG,Republic of the Congo,55,0,0.0,False,False,False,False,False,False
+CI,Ivory Coast,55,0,0.0,False,False,False,False,False,False
+CK,Cook Islands,55,0,0.0,False,False,False,False,False,False
+CM,Cameroon,55,0,0.0,False,False,False,False,False,False
+CV,Cape Verde,55,0,0.0,False,False,False,False,False,False
+CW,Curaçao,55,0,0.0,False,False,False,False,False,False
+CX,Christmas Island,55,0,0.0,False,False,False,False,False,False
+DJ,Djibouti,55,0,0.0,False,False,False,False,False,False
+DM,Dominica,55,0,0.0,False,False,False,False,False,False
+EG,Egypt,55,0,0.0,False,False,False,False,False,False
+EH,Western Sahara,55,0,0.0,False,False,False,False,False,False
+ER,Eritrea,55,0,0.0,False,False,False,False,False,False
+ET,Ethiopia,55,0,0.0,False,False,False,False,False,False
+FK,Falkland Islands,55,0,0.0,False,False,False,False,False,False
+FM,Federated States of Micronesia,55,0,0.0,False,False,False,False,False,False
+FO,Faroe Islands,55,0,0.0,False,False,False,False,False,False
+GA,Gabon,55,0,0.0,False,False,False,False,False,False
+GD,Grenada,55,0,0.0,False,False,False,False,False,False
+GF,French Guiana,55,0,0.0,False,False,False,False,False,False
+GL,Greenland,55,0,0.0,False,False,False,False,False,False
+GM,Gambia,55,0,0.0,False,False,False,False,False,False
+GP,Guadeloupe,55,0,0.0,False,False,False,False,False,False
+GQ,Equatorial Guinea,55,0,0.0,False,False,False,False,False,False
+GS,South Georgia and the South Sandwich Islands,55,0,0.0,False,False,False,False,False,False
+GU,Guam,55,0,0.0,False,False,False,False,False,False
+GW,Guinea-Bissau,55,0,0.0,False,False,False,False,False,False
+GY,Guyana,55,0,0.0,False,False,False,False,False,False
+HM,Heard Island and McDonald Islands,55,0,0.0,False,False,False,False,False,False
+HN,Honduras,55,0,0.0,False,False,False,False,False,False
+HT,Haiti,55,0,0.0,False,False,False,False,False,False
+IO,British Indian Ocean Territory,55,0,0.0,False,False,False,False,False,False
+IQ,Iraq,55,0,0.0,False,False,False,False,False,False
+JM,Jamaica,55,0,0.0,False,False,False,False,False,False
+KG,Kyrgyzstan,55,0,0.0,False,False,False,False,False,False
+KI,Kiribati,55,0,0.0,False,False,False,False,False,False
+KM,Comoros,55,0,0.0,False,False,False,False,False,False
+KN,Saint Kitts and Nevis,55,0,0.0,False,False,False,False,False,False
+KW,Kuwait,55,0,0.0,False,False,False,False,False,False
+KY,Cayman Islands,55,0,0.0,False,False,False,False,False,False
+KZ,Kazakhstan,55,0,0.0,False,False,False,False,False,False
+LA,Laos,55,0,0.0,False,False,False,False,False,False
+LC,Saint Lucia,55,0,0.0,False,False,False,False,False,False
+LI,Liechtenstein,55,0,0.0,False,False,False,False,False,False
+LR,Liberia,55,0,0.0,False,False,False,False,False,False
+LS,Lesotho,55,0,0.0,False,False,False,False,False,False
+LY,Libya,55,0,0.0,False,False,False,False,False,False
+MD,Moldova,55,0,0.0,False,False,False,False,False,False
+MF,Saint Martin,55,0,0.0,False,False,False,False,False,False
+MG,Madagascar,55,0,0.0,False,False,False,False,False,False
+MH,Marshall Islands,55,0,0.0,False,False,False,False,False,False
+ML,Mali,55,0,0.0,False,False,False,False,False,False
+MN,Mongolia,55,0,0.0,False,False,False,False,False,False
+MO,Macau,55,0,0.0,False,False,False,False,False,False
+MP,Northern Mariana Islands,55,0,0.0,False,False,False,False,False,False
+MQ,Martinique,55,0,0.0,False,False,False,False,False,False
+MR,Mauritania,55,0,0.0,False,False,False,False,False,False
+MS,Montserrat,55,0,0.0,False,False,False,False,False,False
+MV,Maldives,55,0,0.0,False,False,False,False,False,False
+MW,Malawi,55,0,0.0,False,False,False,False,False,False
+MZ,Mozambique,55,0,0.0,False,False,False,False,False,False
+NC,New Caledonia,55,0,0.0,False,False,False,False,False,False
+NE,Niger,55,0,0.0,False,False,False,False,False,False
+NF,Norfolk Island,55,0,0.0,False,False,False,False,False,False
+NI,Nicaragua,55,0,0.0,False,False,False,False,False,False
+NR,Nauru,55,0,0.0,False,False,False,False,False,False
+NU,Niue,55,0,0.0,False,False,False,False,False,False
+OM,Oman,55,0,0.0,False,False,False,False,False,False
+PF,French Polynesia,55,0,0.0,False,False,False,False,False,False
+PG,Papua New Guinea,55,0,0.0,False,False,False,False,False,False
+PM,Saint Pierre and Miquelon,55,0,0.0,False,False,False,False,False,False
+PN,Pitcairn Islands,55,0,0.0,False,False,False,False,False,False
+PS,Palestine,55,0,0.0,False,False,False,False,False,False
+PW,Palau,55,0,0.0,False,False,False,False,False,False
+PY,Paraguay,55,0,0.0,False,False,False,False,False,False
+RE,Réunion,55,0,0.0,False,False,False,False,False,False
+RW,Rwanda,55,0,0.0,False,False,False,False,False,False
+SA,Saudi Arabia,55,0,0.0,False,False,False,False,False,False
+SB,Solomon Islands,55,0,0.0,False,False,False,False,False,False
+SC,Seychelles,55,0,0.0,False,False,False,False,False,False
+SD,Sudan,55,0,0.0,False,False,False,False,False,False
+SH,"Saint Helena, Ascension, and Tristan da Cunha",55,0,0.0,False,False,False,False,False,False
+SJ,Svalbard and Jan Mayen,55,0,0.0,False,False,False,False,False,False
+SL,Sierra Leone,55,0,0.0,False,False,False,False,False,False
+SM,San Marino,55,0,0.0,False,False,False,False,False,False
+SN,Senegal,55,0,0.0,False,False,False,False,False,False
+SO,Somalia,55,0,0.0,False,False,False,False,False,False
+SR,Suriname,55,0,0.0,False,False,False,False,False,False
+SS,South Sudan,55,0,0.0,False,False,False,False,False,False
+ST,São Tomé and Príncipe,55,0,0.0,False,False,False,False,False,False
+SV,El Salvador,55,0,0.0,False,False,False,False,False,False
+SX,Sint Maarten,55,0,0.0,False,False,False,False,False,False
+SZ,Eswatini,55,0,0.0,False,False,False,False,False,False
+TC,Turks and Caicos Islands,55,0,0.0,False,False,False,False,False,False
+TD,Chad,55,0,0.0,False,False,False,False,False,False
+TF,French Southern and Antarctic Lands,55,0,0.0,False,False,False,False,False,False
+TG,Togo,55,0,0.0,False,False,False,False,False,False
+TJ,Tajikistan,55,0,0.0,False,False,False,False,False,False
+TK,Tokelau,55,0,0.0,False,False,False,False,False,False
+TL,East Timor,55,0,0.0,False,False,False,False,False,False
+TM,Turkmenistan,55,0,0.0,False,False,False,False,False,False
+TO,Tonga,55,0,0.0,False,False,False,False,False,False
+TR,Turkey,55,0,0.0,False,False,False,False,False,False
+TV,Tuvalu,55,0,0.0,False,False,False,False,False,False
+TZ,Tanzania,55,0,0.0,False,False,False,False,False,False
+UM,United States Minor Outlying Islands,55,0,0.0,False,False,False,False,False,False
+UZ,Uzbekistan,55,0,0.0,False,False,False,False,False,False
+VA,Vatican City,55,0,0.0,False,False,False,False,False,False
+VC,Saint Vincent and the Grenadines,55,0,0.0,False,False,False,False,False,False
+VE,Venezuela,55,0,0.0,False,False,False,False,False,False
+VG,British Virgin Islands,55,0,0.0,False,False,False,False,False,False
+VI,United States Virgin Islands,55,0,0.0,False,False,False,False,False,False
+VU,Vanuatu,55,0,0.0,False,False,False,False,False,False
+WF,Wallis and Futuna,55,0,0.0,False,False,False,False,False,False
+WS,Samoa,55,0,0.0,False,False,False,False,False,False
+YE,Yemen,55,0,0.0,False,False,False,False,False,False
+YT,Mayotte,55,0,0.0,False,False,False,False,False,False

@@ -1,0 +1,47 @@
+country_code,country,coverage,has_home_driver_2025,has_home_driver_2026,is_donor_primary
+AR,Argentina,1.0,True,True,False
+AT,Austria,1.0,False,False,True
+AU,Australia,1.0,True,True,False
+BE,Belgium,1.0,False,False,True
+BG,Bulgaria,1.0,False,False,True
+BR,Brazil,1.0,True,True,False
+CA,Canada,1.0,True,True,False
+CH,Switzerland,1.0,False,False,True
+DE,Germany,1.0,True,True,False
+DK,Denmark,1.0,False,False,True
+EE,Estonia,1.0,False,False,True
+ES,Spain,1.0,True,True,False
+FI,Finland,1.0,False,True,False
+FR,France,1.0,True,True,False
+GB,United Kingdom,1.0,True,True,False
+GR,Greece,1.0,False,False,True
+HR,Croatia,1.0,False,False,True
+HU,Hungary,1.0,False,False,True
+ID,Indonesia,1.0,False,False,True
+IE,Ireland,1.0,False,False,True
+IT,Italy,1.0,True,True,False
+JP,Japan,1.0,True,True,False
+MX,Mexico,1.0,False,True,False
+MY,Malaysia,1.0,False,False,True
+NO,Norway,1.0,False,False,True
+NZ,New Zealand,1.0,True,True,False
+PH,Philippines,1.0,False,False,True
+PL,Poland,1.0,False,False,True
+PT,Portugal,1.0,False,False,True
+RO,Romania,1.0,False,False,True
+RS,Serbia,1.0,False,False,True
+SE,Sweden,1.0,False,False,True
+SG,Singapore,1.0,False,False,True
+SK,Slovakia,1.0,False,False,True
+TW,Taiwan,1.0,False,False,True
+ZA,South Africa,1.0,False,False,True
+LT,Lithuania,0.9818181818181818,False,False,True
+SI,Slovenia,0.9818181818181818,False,False,True
+UA,Ukraine,0.9818181818181818,False,False,True
+LV,Latvia,0.9636363636363636,False,False,True
+KR,South Korea,0.9454545454545454,False,False,True
+CO,Colombia,0.9272727272727272,False,False,True
+IL,Israel,0.9090909090909091,False,False,True
+BA,Bosnia and Herzegovina,0.8909090909090909,False,False,True
+TH,Thailand,0.8727272727272727,True,True,False
+CL,Chile,0.8545454545454545,False,False,True
