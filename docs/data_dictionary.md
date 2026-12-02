@@ -235,9 +235,9 @@ built.
 ## Manual files (data/reference/)
 
 **Source of truth: `data/reference/f1_manual_files.xlsx`** (DECISIONS D9). `make manual` (`src/import_manual.py`)
-writes the three CSVs below, keeping only these columns, dropping the review columns and the WEAK_SOURCE
-viewership rows (D8). **Never edit the CSVs by hand.** Every data row has a `source_url`. Row counts after
-import: viewership 53, treatment 28, exceptions 20.
+writes the three CSVs below, keeping only these columns, dropping the review columns and the WEAK_SOURCE and
+EXCLUDED viewership rows (D8). **Never edit the CSVs by hand.** Every data row has a `source_url`. Row counts after
+import: viewership 52, treatment 28, exceptions 20.
 
 | file | columns |
 |---|---|

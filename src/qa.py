@@ -368,7 +368,7 @@ def plot_kept_rows(report: Report, manifest: pd.DataFrame):
 
 
 PROXY_START, PROXY_END = pd.Timestamp("2023-09-20"), pd.Timestamp("2025-12-31")
-PROXY_CONFLICT = (2024, 16)  # Italy 2024: the one CONFLICT row kept in the workbook (DECISIONS D8)
+PROXY_CONFLICT = (2024, 16)  # Italy 2024: now excluded from the CSV by import_manual (DECISIONS D8)
 
 
 def correlations(sample: pd.DataFrame) -> dict:
@@ -410,7 +410,7 @@ def proxy_validation(report: Report, panel: pd.DataFrame):
     variants = [
         ("(a) all races", usable),
         ("(b) excluding Nielsen Big Data races", usable[~big]),
-        ("(c) excluding Italy 2024 (CONFLICT row)", usable[~is_conflict]),
+        ("(c) excluding Italy 2024 (already excluded from the file, D8: same as a)", usable[~is_conflict]),
         ("(d1) ABC (free broadcast) races only", usable[usable["us_access_tier"] == "free_broadcast_abc"]),
         ("(d2) cable (ESPN) races only", usable[usable["us_access_tier"] == "cable_espn"]),
     ]

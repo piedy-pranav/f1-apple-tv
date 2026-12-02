@@ -2,7 +2,7 @@
 
 ## 1. Verdict: **PASS** (primary: O3, M1, full sample)
 
-- N = 52, coefficient on log(pageviews) = 0.446 (SE 0.115), p = 0.000, dR2 = 0.088 (M0 R2 0.672, M1 R2 0.760), partial r = 0.52.
+- N = 51, coefficient on log(pageviews) = 0.455 (SE 0.115), p = 0.000, dR2 = 0.090 (M0 R2 0.673, M1 R2 0.763), partial r = 0.53.
 - Rule, fixed in advance: PASS = coefficient > 0, p < 0.05 and dR2 >= 0.05; WEAK = coefficient > 0 and p < 0.10, or PASS only on O2/O4/O5; otherwise FAIL.
 - Robustness: the primary result survives all five robustness checks (PASS rule applied to each).
 - v1 for reference: Pearson 0.348, Spearman 0.430 (N = 50).
@@ -13,23 +13,23 @@ OLS, HC1 robust SEs. M0 = controls only; M1 = M0 + log(outcome per 1M US en view
 
 | outcome | N | M0 R2 | M1 coef (SE) | M1 p | M1 R2 | dR2 | partial r | M2 slope | M2 R2 | Pearson | Spearman |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| O1 f1_total, Fri-Mon | 52 | 0.672 | 0.350 (0.084) | 0.000 | 0.766 | 0.094 | 0.53 | 0.34 | 0.122 | 0.35 | 0.42 |
-| O2 race article, D0+D1 | 52 | 0.672 | 0.370 (0.112) | 0.001 | 0.746 | 0.073 | 0.47 | 0.33 | 0.108 | 0.33 | 0.33 |
-| O3 race article + Formula One, D0+D1 | 52 | 0.672 | 0.446 (0.115) | 0.000 | 0.760 | 0.088 | 0.52 | 0.39 | 0.117 | 0.34 | 0.38 |
-| O4 race article, D0 only | 52 | 0.672 | 0.358 (0.096) | 0.000 | 0.751 | 0.079 | 0.49 | 0.14 | 0.023 | 0.15 | 0.18 |
-| O5 race article + Formula One, D1 only | 52 | 0.672 | 0.374 (0.129) | 0.004 | 0.736 | 0.064 | 0.44 | 0.62 | 0.280 | 0.53 | 0.53 |
+| O1 f1_total, Fri-Mon | 51 | 0.673 | 0.351 (0.084) | 0.000 | 0.766 | 0.094 | 0.53 | 0.34 | 0.122 | 0.35 | 0.42 |
+| O2 race article, D0+D1 | 51 | 0.673 | 0.371 (0.112) | 0.001 | 0.747 | 0.074 | 0.48 | 0.33 | 0.108 | 0.33 | 0.33 |
+| O3 race article + Formula One, D0+D1 | 51 | 0.673 | 0.455 (0.115) | 0.000 | 0.763 | 0.090 | 0.53 | 0.40 | 0.118 | 0.34 | 0.38 |
+| O4 race article, D0 only | 51 | 0.673 | 0.358 (0.097) | 0.000 | 0.751 | 0.079 | 0.49 | 0.14 | 0.023 | 0.15 | 0.18 |
+| O5 race article + Formula One, D1 only | 51 | 0.673 | 0.389 (0.131) | 0.003 | 0.741 | 0.068 | 0.46 | 0.64 | 0.289 | 0.54 | 0.54 |
 
 ## 3. Robustness (O3, M1)
 
 | check | N | coef (SE) | p | dR2 | PASS rule holds |
 |---|---|---|---|---|---|
-| 1 ESPN cable only | 40 | 0.307 (0.126) | 0.015 | 0.063 | yes |
-| 2 without Big Data races | 47 | 0.441 (0.127) | 0.000 | 0.077 | yes |
-| 3 without 2024 R16 Italy | 51 | 0.455 (0.115) | 0.000 | 0.090 | yes |
-| 4 without top-3 Cook's D | 49 | 0.375 (0.095) | 0.000 | 0.070 | yes |
-| 5 raw pageviews | 52 | 0.433 (0.104) | 0.000 | 0.094 | yes |
+| 1 ESPN cable only | 39 | 0.315 (0.126) | 0.013 | 0.066 | yes |
+| 2 without Big Data races | 46 | 0.451 (0.127) | 0.000 | 0.079 | yes |
+| 3 without 2024 R16 Italy (already excluded, D8: same as full) | 51 | 0.455 (0.115) | 0.000 | 0.090 | yes |
+| 4 without top-3 Cook's D | 48 | 0.382 (0.096) | 0.000 | 0.072 | yes |
+| 5 raw pageviews | 51 | 0.441 (0.105) | 0.000 | 0.097 | yes |
 
-Top-3 Cook's distance races dropped in check 4: 2024_21 São Paulo Grand Prix (D=0.19); 2023_21 Las Vegas Grand Prix (D=0.19); 2024_06 Miami Grand Prix (D=0.17).
+Top-3 Cook's distance races dropped in check 4: 2024_21 São Paulo Grand Prix (D=0.19); 2023_21 Las Vegas Grand Prix (D=0.18); 2024_06 Miami Grand Prix (D=0.17).
 
 ## 4. Plots
 
@@ -59,7 +59,7 @@ Race-weekend medians of gap-free weekends, 2025 vs 2026 (2026 has no Abu Dhabi d
 
 ## 6. Notes
 
-- Sample: 52 races with viewership in 2023-09-20..2025-12-31; 52 usable. None dropped for missing files or articles.
+- Sample: 51 races with viewership in 2023-09-20..2025-12-31; 51 usable. None dropped for missing files or articles.
 - O1 equals the panel's `f1_total` weekend sum for all races except 0.
 - Gap rule follows PROXY_V2: only manifest status `ok` is required, so low-coverage days (threshold 450) inside 2023-10..11 are not excluded here, unlike v1's `has_gap`.
 - N is the same for O1-O5 unless an outcome is 0 (log undefined).

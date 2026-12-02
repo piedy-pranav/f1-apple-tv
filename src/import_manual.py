@@ -2,7 +2,7 @@
 
 data/reference/f1_manual_files.xlsx is the source of truth. This script writes
 viewership_us_manual.csv, treatment_manual.csv and race_exceptions_manual.csv, keeping only the
-SPEC §8 columns, dropping WEAK_SOURCE viewership rows and normalising types. Never edit the CSVs by hand.
+SPEC §8 columns, dropping WEAK_SOURCE and EXCLUDED viewership rows and normalising types. Never edit the CSVs by hand.
 """
 from __future__ import annotations
 
@@ -22,9 +22,9 @@ WORKBOOK = REFERENCE / "f1_manual_files.xlsx"
 SHEETS = {"viewership_us_manual": "viewership_us_manual.csv",
           "treatment_manual": "treatment_manual.csv",
           "race_exceptions_manual": "race_exceptions_manual.csv"}
-EXPECTED_ROWS = {"viewership_us_manual.csv": 53, "treatment_manual.csv": 28,
+EXPECTED_ROWS = {"viewership_us_manual.csv": 52, "treatment_manual.csv": 28,
                  "race_exceptions_manual.csv": 20}
-DROP_STATUS = "WEAK_SOURCE"
+DROP_STATUS = ("WEAK_SOURCE", "EXCLUDED")  # D8
 
 
 def clean_cell(value, kind: str, where: str) -> str:
@@ -54,9 +54,9 @@ def convert(sheet: str, raw: pd.DataFrame, name: str) -> pd.DataFrame:
     if missing:
         sys.exit(f"sheet {sheet}: missing column(s) {missing}")
     if sheet == "viewership_us_manual":
-        weak = raw["review_status"].astype(str).str.strip() == DROP_STATUS
+        weak = raw["review_status"].astype(str).str.strip().isin(DROP_STATUS)
         for r in raw[weak].itertuples():
-            log.info("dropped %s row: %s round %s %s", DROP_STATUS, r.season, r.round, r.race_name)
+            log.info("dropped %s row: %s round %s %s", r.review_status, r.season, r.round, r.race_name)
         raw = raw[~weak]
     out = pd.DataFrame(index=raw.index)
     for column in schema["columns"]:

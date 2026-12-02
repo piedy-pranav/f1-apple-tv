@@ -156,7 +156,7 @@ def robustness(data) -> tuple[list[dict], list[str]]:
     row, _ = m1_stats(base[base["is_big_data_panel"] == 0], x, no_big, "O3", "M1", "2 without Big Data races")
     rows.append(row)
     keep = ~((base["season"] == CONFLICT[0]) & (base["round"] == CONFLICT[1]))
-    row, _ = m1_stats(base[keep], x, CONTROLS, "O3", "M1", "3 without 2024 R16 Italy")
+    row, _ = m1_stats(base[keep], x, CONTROLS, "O3", "M1", "3 without 2024 R16 Italy (already excluded, D8: same as full)")
     rows.append(row)
     _, full = m1_stats(base, x)
     cooks = full.get_influence().cooks_distance[0]
