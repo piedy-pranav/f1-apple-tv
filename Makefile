@@ -42,6 +42,9 @@ home_drivers:  ## Build data/reference/home_drivers.csv (Jolpica starters by nat
 panel: manual home_drivers  ## Build the daily and race-weekend panels
 	$(PYTHON) src/build_panel.py
 
+modeling_inputs: panel  ## Build panel_race_outcomes.parquet and race_pairs_us.csv for the modeling team
+	$(PYTHON) src/build_modeling_inputs.py
+
 qa:  ## Write reports/qa/qa_report.md and plots
 	$(PYTHON) src/qa.py
 

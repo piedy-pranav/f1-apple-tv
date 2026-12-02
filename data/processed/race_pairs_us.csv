@@ -1,0 +1,46 @@
+pair,circuit_id,race_name_new,race_id_new,race_id_old,us_access_tier_old,us_access_tier_new,transition,has_gap_any
+2026v2025,albert_park,Australian Grand Prix,2026_01,2025_01,cable_espn,paywalled,cable_to_paywall,False
+2026v2025,shanghai,Chinese Grand Prix,2026_02,2025_02,cable_espn,paywalled,cable_to_paywall,False
+2026v2025,suzuka,Japanese Grand Prix,2026_03,2025_03,cable_espn,paywalled,cable_to_paywall,False
+2026v2025,miami,Miami Grand Prix,2026_04,2025_06,free_broadcast_abc,free_altcast_only,abc_to_free_altcast,False
+2026v2025,villeneuve,Canadian Grand Prix,2026_05,2025_10,free_broadcast_abc,paid_simulcast,abc_to_paid_simulcast,False
+2026v2025,monaco,Monaco Grand Prix,2026_06,2025_08,free_broadcast_abc,paywalled,abc_to_paywall,False
+2026v2025,catalunya,Barcelona Grand Prix,2026_07,2025_09,cable_espn,paywalled,cable_to_paywall,False
+2026v2025,red_bull_ring,Austrian Grand Prix,2026_08,2025_11,cable_espn,free_main_feed,cable_to_free_main,False
+2026v2025,silverstone,British Grand Prix,2026_09,2025_12,cable_espn,paywalled,cable_to_paywall,False
+2026v2025,spa,Belgian Grand Prix,2026_10,2025_13,cable_espn,paywalled,cable_to_paywall,False
+2026v2025,hungaroring,Hungarian Grand Prix,2026_11,2025_14,cable_espn,paywalled,cable_to_paywall,False
+2026v2025,zandvoort,Dutch Grand Prix,2026_12,2025_15,cable_espn,paywalled,cable_to_paywall,False
+2026v2025,monza,Italian Grand Prix,2026_13,2025_16,cable_espn,paywalled,cable_to_paywall,False
+2026v2025,baku,Azerbaijan Grand Prix,2026_15,2025_17,cable_espn,paywalled,cable_to_paywall,False
+2026v2025,marina_bay,Singapore Grand Prix,2026_17,2025_18,cable_espn,paywalled,cable_to_paywall,False
+2026v2025,americas,United States Grand Prix,2026_18,2025_19,free_broadcast_abc,free_altcast_only,abc_to_free_altcast,False
+2026v2025,rodriguez,Mexico City Grand Prix,2026_19,2025_20,free_broadcast_abc,paywalled,abc_to_paywall,False
+2026v2025,interlagos,Brazilian Grand Prix,2026_20,2025_21,cable_espn,paywalled,cable_to_paywall,True
+2026v2025,vegas,Las Vegas Grand Prix,2026_21,2025_22,cable_espn,free_main_feed,cable_to_free_main,False
+2026v2025,losail,Qatar Grand Prix,2026_22,2025_23,cable_espn,paywalled,cable_to_paywall,True
+2026v2025,yas_marina,Abu Dhabi Grand Prix,2026_23,2025_24,cable_espn,paywalled,cable_to_paywall,True
+2025v2024,albert_park,Australian Grand Prix,2025_01,2024_03,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,shanghai,Chinese Grand Prix,2025_02,2024_05,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,suzuka,Japanese Grand Prix,2025_03,2024_04,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,bahrain,Bahrain Grand Prix,2025_04,2024_01,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,jeddah,Saudi Arabian Grand Prix,2025_05,2024_02,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,miami,Miami Grand Prix,2025_06,2024_06,free_broadcast_abc,free_broadcast_abc,abc_to_abc,False
+2025v2024,imola,Emilia Romagna Grand Prix,2025_07,2024_07,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,monaco,Monaco Grand Prix,2025_08,2024_08,free_broadcast_abc,free_broadcast_abc,abc_to_abc,False
+2025v2024,catalunya,Spanish Grand Prix,2025_09,2024_10,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,villeneuve,Canadian Grand Prix,2025_10,2024_09,free_broadcast_abc,free_broadcast_abc,abc_to_abc,False
+2025v2024,red_bull_ring,Austrian Grand Prix,2025_11,2024_11,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,silverstone,British Grand Prix,2025_12,2024_12,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,spa,Belgian Grand Prix,2025_13,2024_14,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,hungaroring,Hungarian Grand Prix,2025_14,2024_13,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,zandvoort,Dutch Grand Prix,2025_15,2024_15,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,monza,Italian Grand Prix,2025_16,2024_16,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,baku,Azerbaijan Grand Prix,2025_17,2024_17,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,marina_bay,Singapore Grand Prix,2025_18,2024_18,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,americas,United States Grand Prix,2025_19,2024_19,free_broadcast_abc,free_broadcast_abc,abc_to_abc,False
+2025v2024,rodriguez,Mexico City Grand Prix,2025_20,2024_20,free_broadcast_abc,free_broadcast_abc,abc_to_abc,False
+2025v2024,interlagos,São Paulo Grand Prix,2025_21,2024_21,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,vegas,Las Vegas Grand Prix,2025_22,2024_22,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,losail,Qatar Grand Prix,2025_23,2024_23,cable_espn,cable_espn,cable_to_cable,False
+2025v2024,yas_marina,Abu Dhabi Grand Prix,2025_24,2024_24,cable_espn,cable_espn,cable_to_cable,False
