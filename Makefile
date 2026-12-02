@@ -8,7 +8,7 @@ PV_ARGS = $(if $(DATES),--dates $(DATES)) $(if $(START),--start $(START)) $(if $
 # REFRESH=1 ignores cached API responses (use at the data freeze)
 API_ARGS = $(if $(REFRESH),--refresh)
 
-.PHONY: help setup articles races controls pageviews regression manual panel qa proxy2 all
+.PHONY: help setup articles races controls pageviews regression manual home_drivers panel modeling_inputs qa proxy2 all
 
 help:  ## List the targets
 	@grep -E '^[a-z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-10s %s\n", $$1, $$2}'
@@ -36,7 +36,10 @@ regression:  ## Check the six reference values of SPEC 7.5
 manual:  ## Import data/reference/f1_manual_files.xlsx into the three manual CSVs
 	$(PYTHON) src/import_manual.py
 
-panel: manual  ## Build the daily and race-weekend panels
+home_drivers:  ## Build data/reference/home_drivers.csv (Jolpica starters by nationality)
+	$(PYTHON) src/build_home_drivers.py $(API_ARGS)
+
+panel: manual home_drivers  ## Build the daily and race-weekend panels
 	$(PYTHON) src/build_panel.py
 
 qa:  ## Write reports/qa/qa_report.md and plots
