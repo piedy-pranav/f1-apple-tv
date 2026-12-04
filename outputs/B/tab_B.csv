@@ -1,0 +1,187 @@
+row_type,version,spec,check,label,term,season,pool,outcome,coef,se,ci_low,ci_high,p_value,pct_effect,pct_low,pct_high,n_obs_input,n_obs_used,n_removed,n_clusters,note
+main,V1,main,,V1 as specified,usxcxp,,primary,"views_sum (Poisson, offset)",1.118282347838091,0.7463988246840302,-0.3446324666456344,2.5811971623218164,0.13407168156480598,205.9594368421336,-29.151930409072524,1221.2946737047444,4818.0,3163.0,1655.0,11.0,
+main,V2,main,,V2 US only,cxp,,US only,"views_sum (Poisson, offset)",0.536331133178167,0.13909523420528871,0.2637094837146373,0.8089527826416968,0.00011532556759585866,70.97225966579516,30.17499617985404,124.55551705829033,146.0,146.0,0.0,73.0,
+main,V3-V1,main,,V3-V1 (no film),usxcxp,,primary,"views_sum (Poisson, offset), casual without F1_(film)",1.0143871450480022,0.7443089720598285,-0.4444316335592913,2.4732059236552955,0.17292739127961299,175.76728259442885,-35.881139742911174,1086.040953388717,4818.0,3163.0,1655.0,11.0,
+main,V3-V2,main,,V3-V2 US only (no film),cxp,,US only,"views_sum (Poisson, offset), casual without F1_(film)",0.6205317554127586,0.12772986593960609,0.3701858184210013,0.870877692404516,1.184833838818733e-06,85.99167997599102,44.80036554190401,138.90067466908818,146.0,146.0,0.0,73.0,
+event_study,V2,event_study,,V2 season 2024 vs 2023,cs2024,2024.0,US only,"views_sum (Poisson, offset)",0.040195608376516145,0.12573923628612,-0.206248766187851,0.28663998294088333,0.7492152075175751,4.101438541156921,-18.63693526892275,33.1944604367755,146.0,146.0,0.0,73.0,
+event_study,V2,event_study,,V2 season 2025 vs 2023,cs2025,2025.0,US only,"views_sum (Poisson, offset)",0.5135307826629328,0.1435317483699722,0.23221372521972167,0.7948478401061441,0.0003464717017966912,67.11813685680727,26.13892907245303,121.41040733308203,146.0,146.0,0.0,73.0,
+event_study,V2,event_study,,V2 season 2026 vs 2023,cs2026,2026.0,US only,"views_sum (Poisson, offset)",0.8360888952709158,0.13742796793809114,0.5667350276437317,1.1054427628980998,1.1734235805249682e-09,130.73251163014623,76.25031230460388,202.05615653689222,146.0,146.0,0.0,73.0,
+event_study,V3-V2,event_study,,V3-V2 season 2024 vs 2023,cs2024,2024.0,US only,"views_sum (Poisson, offset)",-0.009715800922029047,0.12001789458583763,-0.2449465518105956,0.22551494996653748,0.9354793813442945,-0.9668755014422326,-21.725362649972478,25.29677658025451,146.0,146.0,0.0,73.0,
+event_study,V3-V2,event_study,,V3-V2 season 2025 vs 2023,cs2025,2025.0,US only,"views_sum (Poisson, offset)",0.11182897952014581,0.0996796480820303,-0.08353954071226069,0.3071974997525523,0.26191186167028,11.832158839509678,-8.014528575843215,35.960946408988484,146.0,146.0,0.0,73.0,
+event_study,V3-V2,event_study,,V3-V2 season 2026 vs 2023,cs2026,2026.0,US only,"views_sum (Poisson, offset)",0.6736411891762721,0.14694579370584795,0.3856327258331575,0.9616496525193867,4.555456411647896e-06,96.13660390456656,47.054447862330576,161.60084207198736,146.0,146.0,0.0,73.0,
+permutation,V1,country_placebo_permutation,,V1 US rank among country placebos,usxcxp,,primary,,1.118282347838091,,,,0.6666666666666666,205.9594368421336,,,,,,,"two-sided permutation p; one-sided (more negative) p = 1.000; US rank 3 of 3 from most negative; usable placebos: MY,NO (2); 30 countries not usable"
+permutation,V3-V1,country_placebo_permutation,,V3-V1 US rank among country placebos,usxcxp,,primary,,1.0143871450480022,,,,0.6666666666666666,175.76728259442885,,,,,,,"two-sided permutation p; one-sided (more negative) p = 1.000; US rank 3 of 3 from most negative; usable placebos: MY,NO (2); 30 countries not usable"
+permutation,V1-auto,country_placebo_permutation,,V1-auto US rank among country placebos,usxcxp,,auto,,-0.21734389877704005,,,,0.6666666666666666,-19.534679753442894,,,,,,,"two-sided permutation p; one-sided (more negative) p = 0.500; US rank 3 of 6 from most negative; usable placebos: AU,CA,GB,MY,NO (5); 41 countries not usable"
+permutation,V3-V1-auto,country_placebo_permutation,,V3-V1-auto US rank among country placebos,usxcxp,,auto,,-0.27400608895735923,,,,0.6666666666666666,-23.96725543546083,,,,,,,"two-sided permutation p; one-sided (more negative) p = 0.500; US rank 3 of 6 from most negative; usable placebos: AU,CA,GB,MY,NO (5); 41 countries not usable"
+placebo_country,V1,country_placebo,,V1 placebo: AT treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: BA treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: BE treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: BG treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: CH treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: CL treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: CO treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: DK treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: EE treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: GR treated in place of US,usxcxp,,primary,,15.289316619936098,0.5642018928034641,,,,436581914.1287988,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1,country_placebo,,V1 placebo: HR treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: HU treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: ID treated in place of US,usxcxp,,primary,,15.77579772356056,0.5655944637411661,,,,710136504.0394284,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1,country_placebo,,V1 placebo: IE treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: IL treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: KR treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: LT treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: LV treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: MY treated in place of US,usxcxp,,primary,,-3.2054329967257744,0.8242962222098632,,,,-95.94586564321705,,,,,,,ok
+placebo_country,V1,country_placebo,,V1 placebo: NO treated in place of US,usxcxp,,primary,,-1.002460063701,0.5672062161672392,,,,-63.302445341314154,,,,,,,ok
+placebo_country,V1,country_placebo,,V1 placebo: PH treated in place of US,usxcxp,,primary,,15.189571030047407,0.5575952087332843,,,,395136156.29777306,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1,country_placebo,,V1 placebo: PL treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: PT treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: RO treated in place of US,usxcxp,,primary,,14.688447893398724,0.5551682956628483,,,,239393131.85037524,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1,country_placebo,,V1 placebo: RS treated in place of US,usxcxp,,primary,,14.830448139248672,0.5408911803436,,,,275919016.68323976,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1,country_placebo,,V1 placebo: SE treated in place of US,usxcxp,,primary,,14.639626046749648,0.536328367538597,,,,227986230.8565027,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1,country_placebo,,V1 placebo: SG treated in place of US,usxcxp,,primary,,17.233349726858307,0.5919466717299382,,,,3050342999.4024897,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1,country_placebo,,V1 placebo: SI treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: SK treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: TW treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: UA treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1,country_placebo,,V1 placebo: ZA treated in place of US,usxcxp,,primary,,14.46245081635502,0.5173044454011793,,,,190968772.6561448,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: AT treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: BA treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: BE treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: BG treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: CH treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: CL treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: CO treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: DK treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: EE treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: GR treated in place of US,usxcxp,,primary,,15.3768557215489,0.5652074884400896,,,,476522594.5574129,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: HR treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: HU treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: ID treated in place of US,usxcxp,,primary,,15.869791476839096,0.5655507094971112,,,,780122514.07614,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: IE treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: IL treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: KR treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: LT treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: LV treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: MY treated in place of US,usxcxp,,primary,,-3.219662266718098,0.8181261752741968,,,,-96.00314453074223,,,,,,,ok
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: NO treated in place of US,usxcxp,,primary,,-0.9853405263835022,0.5690776057212927,,,,-62.66879173235296,,,,,,,ok
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: PH treated in place of US,usxcxp,,primary,,15.287564717402857,0.5598887057764548,,,,435817734.5717791,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: PL treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: PT treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: RO treated in place of US,usxcxp,,primary,,14.777949978893252,0.556169485292014,,,,261807427.75914845,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: RS treated in place of US,usxcxp,,primary,,14.917330356027968,0.5422932383746477,,,,300963697.687439,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: SE treated in place of US,usxcxp,,primary,,14.72968026567757,0.5372869670171317,,,,249470205.90535152,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: SG treated in place of US,usxcxp,,primary,,17.293317493714355,0.5951824876574616,,,,3238861282.0802703,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: SI treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: SK treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: TW treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: UA treated in place of US,usxcxp,,primary,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1,country_placebo,,V3-V1 placebo: ZA treated in place of US,usxcxp,,primary,,14.566998908088971,0.5174738910956742,,,,212015219.97895968,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: AR treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: AT treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: AU treated in place of US,usxcxp,,auto,,0.20997729994526879,0.16825988941272688,,,,23.365005571511155,,,,,,,ok
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: BA treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: BE treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: BG treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: BR treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: CA treated in place of US,usxcxp,,auto,,1.1462836664329834,0.1279542430319201,,,,214.647779349141,,,,,,,ok
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: CH treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: CL treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: CO treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: DE treated in place of US,usxcxp,,auto,,11.786627632753925,0.203117096203706,,,,13148131.472258938,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: DK treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: EE treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: ES treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: FI treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: FR treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: GB treated in place of US,usxcxp,,auto,,0.04807412598660548,0.40000583176158727,,,,4.924842901690418,,,,,,,ok
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: GR treated in place of US,usxcxp,,auto,,11.911027159639211,0.222591427253375,,,,14889854.451069945,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: HR treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: HU treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: ID treated in place of US,usxcxp,,auto,,12.45882054729238,0.20298994348839497,,,,25751072.893027514,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: IE treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: IL treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: IT treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: JP treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: KR treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: LT treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: LV treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: MX treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: MY treated in place of US,usxcxp,,auto,,-3.6922290439138865,0.28333512448935444,,,,-97.50835996545597,,,,,,,ok
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: NO treated in place of US,usxcxp,,auto,,-1.7101588997469501,0.1677589268104499,,,,-81.91629446283257,,,,,,,ok
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: NZ treated in place of US,usxcxp,,auto,,13.573690510576734,0.18162225385184125,,,,78519646.31738846,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: PH treated in place of US,usxcxp,,auto,,12.023513710374278,0.17424710307461352,,,,16662610.830167884,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: PL treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: PT treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: RO treated in place of US,usxcxp,,auto,,11.26137150318471,0.21909565107843434,,,,7775814.9625208145,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: RS treated in place of US,usxcxp,,auto,,11.617845782060236,0.21503620775512627,,,,11106121.092281733,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: SE treated in place of US,usxcxp,,auto,,11.471307702300836,0.16396315990562696,,,,9592263.664547518,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: SG treated in place of US,usxcxp,,auto,,13.865689351097734,0.3267877645327324,,,,105145807.32334456,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: SI treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: SK treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: TH treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: TW treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: UA treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V1-auto,country_placebo,,V1-auto placebo: ZA treated in place of US,usxcxp,,auto,,11.19016939228481,0.1499826133416248,,,,7241404.729062057,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: AR treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: AT treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: AU treated in place of US,usxcxp,,auto,,0.21598453668371664,0.16490399564872152,,,,24.108318759042714,,,,,,,ok
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: BA treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: BE treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: BG treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: BR treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: CA treated in place of US,usxcxp,,auto,,1.113736221848937,0.1277017134116726,,,,204.57166358084572,,,,,,,ok
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: CH treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: CL treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: CO treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: DE treated in place of US,usxcxp,,auto,,11.883560820656783,0.19994563284645672,,,,14486447.33353741,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: DK treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: EE treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: ES treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: FI treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: FR treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: GB treated in place of US,usxcxp,,auto,,0.03684708970425665,0.3905562785904513,,,,3.7534359022271646,,,,,,,ok
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: GR treated in place of US,usxcxp,,auto,,12.030170479674752,0.2152680330309088,,,,16773900.65647313,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: HR treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: HU treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: ID treated in place of US,usxcxp,,auto,,12.580114489385513,0.19557873135641474,,,,29071859.4665526,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: IE treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: IL treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: IT treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: JP treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: KR treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: LT treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: LV treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: MX treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: MY treated in place of US,usxcxp,,auto,,-3.620537969367339,0.2829871599935515,,,,-97.3231727891984,,,,,,,ok
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: NO treated in place of US,usxcxp,,auto,,-1.6850041864975351,0.16212242226036824,,,,-81.45563444050613,,,,,,,ok
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: NZ treated in place of US,usxcxp,,auto,,13.710309736352077,0.17894680033326218,,,,90014273.61176616,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: PH treated in place of US,usxcxp,,auto,,12.147448559163136,0.18054216275454343,,,,18861124.2419861,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: PL treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: PT treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: RO treated in place of US,usxcxp,,auto,,11.37307628938739,0.21133765295395618,,,,8694793.657365441,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: RS treated in place of US,usxcxp,,auto,,11.714747133652686,0.20954563624645567,,,,12236197.771428868,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: SE treated in place of US,usxcxp,,auto,,11.575251486814702,0.15794483539148207,,,,10642992.76244666,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: SG treated in place of US,usxcxp,,auto,,14.00536439519028,0.31750753197474363,,,,120907186.32979141,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: SI treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: SK treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: TH treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: TW treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: UA treated in place of US,usxcxp,,auto,,,,,,,,,,,,,,not estimable: core cell all zeros
+placebo_country,V3-V1-auto,country_placebo,,V3-V1-auto placebo: ZA treated in place of US,usxcxp,,auto,,11.33013963220401,0.14695219803549062,,,,8329365.264892909,,,,,,,diverged: core published only before or only after the switch (not a usable estimate)
+placebo_time,V2,placebo_in_time,,V2 placebo in time,fcxp,,US only,"views_sum (Poisson, offset)",0.48008860810223425,0.13980533603546408,0.20607518462620483,0.7541020315782636,0.0005947899594369588,61.621760582314835,22.88455908186433,112.57018529337914,106.0,106.0,0.0,53.0,fake switch at first 2025 race (2025-03-16); pre-2026 data only
+placebo_time,V3-V2,placebo_in_time,,V3-V2 placebo in time,fcxp,,US only,"views_sum (Poisson, offset)",0.11987827152723667,0.08921614060149653,-0.0549821508913582,0.2947386939458315,0.17905069906282822,12.735961146277175,-5.349795797951085,34.27754374881524,106.0,106.0,0.0,53.0,fake switch at first 2025 race (2025-03-16); pre-2026 data only
+check,V1,check,is_donor_auto pool,V1 check: is_donor_auto pool,usxcxp,,auto,"views_sum (Poisson, offset)",-0.21734389877704005,0.17703821184861324,-0.5643324178876943,0.1296446203336142,0.2195721511990829,-19.534679753442894,-43.12602994975876,13.84237387791658,6862.0,4545.0,2307.0,16.0,
+check,V1,check,OLS log(1+views_norm),V1 check: OLS log(1+views_norm),usxcxp,,primary,log(1+views_norm) (OLS),0.9931525482764282,0.11252774422419741,0.7639410340018106,1.222364062551046,4.388509555752762e-10,169.97321065096406,114.6719867207739,239.52047299023144,4818.0,4818.0,0.0,11.0,
+check,V1,check,race_specific vs core,V1 check: race_specific vs core,usxcxp,,primary,"views_sum (Poisson, offset), race_specific vs core",0.722114974828719,0.645777079570302,-0.5435848431705299,1.987814792827968,0.26347692643368426,105.87828832743638,-41.933706871092454,629.9565259063141,4818.0,1913.0,2905.0,11.0,casual side replaced by race_specific
+check,V1,check,exclude US-hosted races,V1 check: exclude US-hosted races,usxcxp,,primary,"views_sum (Poisson, offset)",1.094505168013865,0.7370289051983276,-0.35004494173984324,2.5390552777675737,0.13753762652435975,198.7703906092549,-29.53435794784456,1166.7697860290239,4158.0,2728.0,1430.0,11.0,63 races kept
+check,V2,check,OLS log(1+views_norm),V2 check: OLS log(1+views_norm),cxp,,US only,log(1+views_norm) (OLS),0.6106184592519566,0.1112743792240507,0.38879703836589474,0.8324398801380184,5.767129296341267e-07,84.15699826553791,47.52051109066737,129.89209947442242,146.0,146.0,0.0,73.0,
+check,V2,check,race_specific vs core,V2 check: race_specific vs core,cxp,,US only,"views_sum (Poisson, offset), race_specific vs core",0.8175402140309078,0.18314608850249978,0.4585804766566229,1.1764999514051928,8.049265071141676e-06,126.4921757143691,58.18269502316187,224.30036453935273,146.0,146.0,0.0,73.0,casual side replaced by race_specific
+check,V2,check,exclude US-hosted races,V2 check: exclude US-hosted races,cxp,,US only,"views_sum (Poisson, offset)",0.4985606801263012,0.15839072869439721,0.18812055640022773,0.8090008038523747,0.0016458116086048857,64.63499403698343,20.69790156242084,124.56630074500464,126.0,126.0,0.0,63.0,63 races kept
+check,V3-V1,check,is_donor_auto pool,V3-V1 check: is_donor_auto pool,usxcxp,,auto,"views_sum (Poisson, offset)",-0.27400608895735923,0.1761674936334646,-0.6192880317256392,0.07127585381092072,0.1198573607754756,-23.96725543546083,-46.16724266583252,7.387741819185845,6862.0,4545.0,2307.0,16.0,
+check,V3-V1,check,OLS log(1+views_norm),V3-V1 check: OLS log(1+views_norm),usxcxp,,primary,log(1+views_norm) (OLS),0.9424117289007649,0.11308550230463811,0.7120640985945133,1.1727593592070165,1.6031440619457271e-09,156.61628504743948,103.8193953040639,223.08955510985032,4818.0,4818.0,0.0,11.0,
+check,V3-V1,check,race_specific vs core,V3-V1 check: race_specific vs core,usxcxp,,primary,"views_sum (Poisson, offset), race_specific vs core",0.722114974828719,0.645777079570302,-0.5435848431705299,1.987814792827968,0.26347692643368426,105.87828832743638,-41.933706871092454,629.9565259063141,4818.0,1913.0,2905.0,11.0,"casual side replaced by race_specific; core unchanged (film is not in race_specific, so V3 = V1/V2 here)"
+check,V3-V1,check,exclude US-hosted races,V3-V1 check: exclude US-hosted races,usxcxp,,primary,"views_sum (Poisson, offset)",0.9848853830167178,0.7350136056544351,-0.455714812212901,2.4254855782463367,0.18025987488962558,167.7504979289666,-36.600538115866875,1030.7718868691438,4158.0,2728.0,1430.0,11.0,63 races kept
+check,V3-V2,check,OLS log(1+views_norm),V3-V2 check: OLS log(1+views_norm),cxp,,US only,log(1+views_norm) (OLS),0.6258445693356379,0.11146578691476786,0.40364158419175256,0.8480475544795233,3.466085150005682e-07,86.9824487174377,49.7267206539765,133.50832754274094,146.0,146.0,0.0,73.0,
+check,V3-V2,check,race_specific vs core,V3-V2 check: race_specific vs core,cxp,,US only,"views_sum (Poisson, offset), race_specific vs core",0.8175402140309078,0.18314608850249978,0.4585804766566229,1.1764999514051928,8.049265071141676e-06,126.4921757143691,58.18269502316187,224.30036453935273,146.0,146.0,0.0,73.0,"casual side replaced by race_specific; core unchanged (film is not in race_specific, so V3 = V1/V2 here)"
+check,V3-V2,check,exclude US-hosted races,V3-V2 check: exclude US-hosted races,cxp,,US only,"views_sum (Poisson, offset)",0.600762785293251,0.14644007588227348,0.31374551067068235,0.8877800599158197,4.0880188465042266e-05,82.3509216040891,36.85414130405995,142.9729805251731,126.0,126.0,0.0,63.0,63 races kept
