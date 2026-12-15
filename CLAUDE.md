@@ -7,7 +7,7 @@ UCLA Anderson MSBA, MGMTMSA-431 Internet Customer Analytics, final project.
 
 ## Read before doing anything
 1. `README.md`: repo map and rules
-2. `docs/DECISIONS.md`: every data decision (D1–D12). **It overrides SPEC.md if they conflict.**
+2. `docs/DECISIONS.md`: every data decision (D1–D18). **It overrides SPEC.md if they conflict.**
 3. `docs/MODELING_PLAN.md`: hypotheses, exact model specs (A–D), output names, results-summary template
 
 ## Team

@@ -80,6 +80,8 @@ Run `make manual panel qa`. Extend the proxy-validation section of `reports/qa/q
 
 ## Task 7: ⚠️ Data freeze on Dec 8 (run on/after 2026-12-08 only)
 
+> **Cancelled 2026-12-14 (DECISIONS.md D13).** The final data is the 2026-11-29 pull (`v1.0-data`); Brazil, Qatar and Abu Dhabi 2026 are left out.
+
 1. `make all REFRESH=1`. Check that `2026-12-06.tsv` (Abu Dhabi) and `2026-12-07.tsv` are `ok` in the manifest, and re-check `2026-11-08.tsv` (empty earlier).
 2. If `articles.csv` changed, run `make pageviews FORCE=1`, then `make panel qa`.
 3. Add the Abu Dhabi 2026 row to `races.csv` checks. Confirm 2026 has 23 held races, or 22 if Abu Dhabi data is missing.

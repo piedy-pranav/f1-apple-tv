@@ -29,7 +29,7 @@ Yash and Forum may rebalance A–D between them. **The handoff to Ken is the `su
 
 ## Start here
 
-1. **Read, in order:** this README → `docs/DECISIONS.md` (every data decision, D1–D12) → `docs/MODELING_PLAN.md` (your analysis, exact specs, outputs).
+1. **Read, in order:** this README → `docs/DECISIONS.md` (every data decision, D1–D18) → `docs/MODELING_PLAN.md` (your analysis, exact specs, outputs).
 2. **Clone and set up.** The processed data is already in the repo; you don't need to rebuild anything.
 
 ```bash
