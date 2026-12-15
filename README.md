@@ -125,6 +125,7 @@ Each analysis writes its figures, tables and a plain-English summary to `outputs
 ## 5. Caveats
 
 - **Attention is a proxy.** It is validated against Nielsen within seasons (§2.4), but it measures attention, not subscriptions or cancellations.
+- **Our attention result may understate a loss in viewing.** Cadillac's 2026 debut may have lifted US interest at the same time as the switch. Some fans may also read about races instead of watching them, which would keep attention up while viewing falls.
 - **Low power.** There is one treated country and one post-switch season, and only 7 comparison countries clear Wikimedia's threshold in every race (C, D). Race-to-race noise is about 30%. The designs rule out *large* losses, not moderate ones. This is a well-explored null, not proof of no effect.
 - **Comparison countries lean toward Asia and Eastern Europe** (GR, HU, ID, MY, PH, PL, SG), because they are the ones with complete data.
 - **Few races per access group in A.** Two ABC → paywall races, so the p-values are coarse.
